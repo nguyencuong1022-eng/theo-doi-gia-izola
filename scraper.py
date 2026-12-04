@@ -9,21 +9,6 @@ BASE_URL = "https://izola.vn"
 OUTPUT_FILE = "data/price_history_7d.csv"
 DAYS_TO_KEEP = 7
 
-CATEGORY_PATHS = [
-    "/tivi",
-    "/may-lanh",
-    "/may-giat",
-    "/tu-lanh",
-    "/tu-dong-tu-mat",
-    "/may-loc-nuoc",
-    "/gia-dung",
-    "/noi-chien-khong-dau",
-    "/noi-com-dien",
-    "/bep-tu-bep-hong-ngoai",
-    "/may-say-quan-ao",
-    "/loa-am-thanh",
-]
-
 
 def get_vn_now():
     return datetime.now(timezone(timedelta(hours=7)))
@@ -32,47 +17,67 @@ def get_vn_now():
 def parse_price(text):
     if not text:
         return 0
-    m = re.search(r"(\d{1,3}(?:[.,]\d{3})+)\s*[đ₫]", text)
-    if not m:
-        return 0
-    val = int(re.sub(r"[^\d]", "", m.group(1)))
-    return val if 100000 <= val <= 500000000 else 0
+    # Tìm tất cả con số dạng 3.990.000đ hoặc 3.990.000
+    matches = re.findall(r"(\d{1,3}(?:[.,]\d{3})+)\s*[đ₫]?", text)
+    valid_prices = []
+    for m in matches:
+        val = int(re.sub(r"[^\d]", "", m))
+        if 200000 <= val <= 300000000:
+            valid_prices.append(val)
+    # Nếu có 2 mức giá (giá gốc và giá giảm), lấy giá nhỏ hơn (giá bán thực tế)
+    return min(valid_prices) if valid_prices else 0
 
 
-def extract_cards_from_page(page):
-    items = page.evaluate("""() => {
-        const out = [];
-        for (const a of document.querySelectorAll('a[href]')) {
-            const text = (a.innerText || '').trim();
-            if (text.length >= 8 && /\\d{1,3}([.,]\\d{3})+\\s*[đ₫]/.test(text)) {
-                out.push({ href: a.href, text: text });
+def extract_products_from_dom(page):
+    """Quét mọi khối chứa link sản phẩm và giá tiền xung quanh nó."""
+    raw_items = page.evaluate("""() => {
+        const results = [];
+        const links = Array.from(document.querySelectorAll('a[href]'));
+        for (const a of links) {
+            const href = a.href || '';
+            if (!href.startsWith('https://izola.vn/')) continue;
+            const path = new URL(href).pathname.replace(/^\\/|\\/$/g, '');
+            if (!path || path.includes('/')) continue;
+            if (!path.includes('-') || !/\\d/.test(path)) continue;
+
+            // Leo lên tối đa 4 cấp thẻ cha để lấy trọn vẹn khối thẻ sản phẩm (bao gồm cả tên và giá)
+            let card = a;
+            for (let i = 0; i < 4; i++) {
+                if (!card.parentElement) break;
+                const parentText = card.parentElement.innerText || '';
+                if (/\\d{1,3}([.,]\\d{3})+/.test(parentText) && parentText.length < 600) {
+                    card = card.parentElement;
+                    break;
+                }
+                card = card.parentElement;
+            }
+            const text = (card.innerText || '').trim();
+            if (text.length >= 10 && text.length < 700) {
+                results.push({ href: href.split('?')[0].replace(/\\/$/, ''), text: text });
             }
         }
-        return out;
+        return results;
     }""")
 
     products = {}
-    for item in items:
-        url = item["href"].split("?")[0].rstrip("/")
-        parsed = urlparse(url)
-        if parsed.netloc not in ("izola.vn", "www.izola.vn"):
-            continue
-        path = parsed.path.strip("/")
-        if not path or "/" in path:
+    for item in raw_items:
+        url = item["href"]
+        path = urlparse(url).path.strip("/")
+        lines = [ln.strip() for ln in item["text"].splitlines() if ln.strip()]
+
+        price = parse_price(item["text"])
+        if price <= 0:
             continue
 
-        lines = [ln.strip() for ln in item["text"].splitlines() if ln.strip()]
-        price = 0
+        # Lọc lấy dòng tên sản phẩm (bỏ qua dòng giá, phần trăm giảm, thông số ngắn)
         name_candidates = []
         for ln in lines:
-            p = parse_price(ln)
-            if p > 0 and price == 0:
-                price = p
-            elif not re.search(r"(^\d[\d.,]*\s*[đ₫]?$|^-\d+%$|bán chạy|trả góp|tạm hết hàng|quà tặng)", ln, re.I):
-                if len(ln) >= 8:
-                    name_candidates.append(ln)
+            if re.search(r"(^\d[\d.,]*\s*[đ₫]?$|^-\d+%$|bán chạy|trả góp|tạm hết hàng|quà tặng|đã bán|suất|vừa mở bán)", ln, re.I):
+                continue
+            if len(ln) >= 12 and not ln.isdigit():
+                name_candidates.append(ln)
 
-        if price > 0 and name_candidates:
+        if name_candidates:
             name = max(name_candidates, key=len)
             sku = path.split("-")[-1].upper() if "-" in path else path
             products[url] = {
@@ -109,21 +114,44 @@ def main():
         context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
         page = context.new_page()
 
-        pages_to_crawl = [BASE_URL] + [urljoin(BASE_URL, c) for c in CATEGORY_PATHS]
-        for cat_url in pages_to_crawl:
+        # 1. Mở trang chủ Izola, cuộn trang để kích hoạt tải sản phẩm và tự động gom các link danh mục thật
+        page.goto(BASE_URL, wait_until="domcontentloaded", timeout=15000)
+        page.wait_for_timeout(3000)
+        for _ in range(4):
+            page.mouse.wheel(0, 1500)
+            page.wait_for_timeout(800)
+
+        all_products.update(extract_products_from_dom(page))
+        print(f"Trang chủ: gom được {len(all_products)} sản phẩm")
+
+        # Tự động lấy tối đa 20 đường link danh mục / bộ sưu tập có sẵn trên trang chủ
+        cat_links = page.evaluate("""() => {
+            const set = new Set();
+            for (const a of document.querySelectorAll('a[href]')) {
+                const href = a.href || '';
+                if (!href.startsWith('https://izola.vn/')) continue;
+                const p = new URL(href).pathname.replace(/^\\/|\\/$/g, '');
+                if (!p) continue;
+                // Link danh mục thường nằm trong thư mục con hoặc không chứa số model dài
+                if (p.includes('/') || (!/\\d{3,}/.test(p) && p.split('-').length <= 4)) {
+                    if (!/(tin-tuc|meo-vat|chinh-sach|lien-he|gioi-thieu|huong-dan|dang-nhap|gio-hang)/.test(p)) {
+                        set.add(href.split('?')[0].replace(/\\/$/, ''));
+                    }
+                }
+            }
+            return Array.from(set).slice(0, 20);
+        }""")
+
+        print(f"Tìm thấy {len(cat_links)} link danh mục thật trên Izola.")
+        for cat_url in cat_links:
             try:
-                page.goto(cat_url, wait_until="domcontentloaded", timeout=10000)
-                page.wait_for_timeout(1500)
-                for _ in range(5):
-                    btn = page.locator("button:has-text('Xem thêm'), a:has-text('Xem thêm')").first
-                    if btn.count() > 0 and btn.is_visible():
-                        btn.click()
-                        page.wait_for_timeout(800)
-                    else:
-                        break
-                found = extract_cards_from_page(page)
+                page.goto(cat_url, wait_until="domcontentloaded", timeout=12000)
+                page.wait_for_timeout(2000)
+                page.mouse.wheel(0, 1500)
+                page.wait_for_timeout(800)
+                found = extract_products_from_dom(page)
                 all_products.update(found)
-                print(f"Quét {cat_url}: gom được {len(all_products)} sản phẩm")
+                print(f"Quét {cat_url}: tổng gom được {len(all_products)} sản phẩm")
             except Exception:
                 continue
 
