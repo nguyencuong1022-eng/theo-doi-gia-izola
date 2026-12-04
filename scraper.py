@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
 BASE_URL = "https://izola.vn"
 OUTPUT_FILE = "data/price_history_7d.csv"
 DAYS_TO_KEEP = 7
-CONCURRENCY = 5  # Mở 5 tab song song để quét cực nhanh (~2-3 phút cho toàn bộ web)
+CONCURRENCY = 5
 
 
 def get_vn_now():
@@ -20,7 +20,6 @@ def get_vn_now():
 
 
 def get_all_product_urls_from_sitemap():
-    """Lọc chính xác 100% link sản phẩm thật của izola.vn từ sitemap (kết thúc bằng mã SKU)."""
     urls = set()
     sitemap_queue = [f"{BASE_URL}/sitemap.xml"]
     visited = set()
@@ -50,7 +49,6 @@ def get_all_product_urls_from_sitemap():
                         continue
                     if any(k in path for k in ("tin-tuc", "meo-vat", "chinh-sach", "lien-he", "gioi-thieu", "huong-dan")):
                         continue
-                    # Link sản phẩm thật của izola.vn luôn có dấu '-' và kết thúc bằng mã SKU chứa chữ/số
                     slug_end = path.split("-")[-1]
                     if "-" in path and len(slug_end) >= 3 and re.search(r"\d", slug_end):
                         urls.add(f"https://izola.vn/{path}")
@@ -65,7 +63,6 @@ async def scrape_one(context, sem, url):
         page = await context.new_page()
         try:
             await page.goto(url, wait_until="domcontentloaded", timeout=12000)
-            # Đợi tối đa 3.5 giây cho giá tiền (dạng x.xxx.000đ) render xong
             try:
                 await page.wait_for_selector("text=/\\d{1,3}([.,]\\d{3})+\\s*[đ₫]/", timeout=3500)
             except Exception:
@@ -78,7 +75,6 @@ async def scrape_one(context, sem, url):
                 name = title.split("|")[0].split("- iZola")[0].strip()
 
             body_text = await page.inner_text("body")
-            # Ưu tiên bắt đúng giá ngay sau cụm "Mua ngay với giá"
             m = re.search(r"Mua ngay với giá\s*(\d{1,3}(?:[.,]\d{3})+)\s*[đ₫]", body_text)
             if not m:
                 m = re.search(r"(\d{1,3}(?:[.,]\d{3})+)\s*[đ₫]", body_text)
@@ -139,7 +135,7 @@ def main():
     scraped_at_str = now_vn.strftime("%Y-%m-%d %H:%M:%S")
 
     urls = get_all_product_urls_from_sitemap()
-    print(f"Tìm thấy {len(urls)} link sản phẩm thật của Izola trong sitemap. Bắt đầu quét song song {CONCURRENCY} luồng...")
+    print(f"Tìm thấy {len(urls)} link sản phẩm thật của Izola. Bắt đầu quét song song {CONCURRENCY} luồng...")
 
     results = asyncio.run(run_all(urls))
     print(f"HOÀN TẤT! Đã lấy sạch {len(results)}/{len(urls)} sản phẩm Izola.")
