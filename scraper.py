@@ -9,25 +9,6 @@ BASE_URL = "https://izola.vn"
 OUTPUT_FILE = "data/price_history_7d.csv"
 DAYS_TO_KEEP = 7
 
-# Toàn bộ các danh mục chính có đuôi .c của izola.vn
-MAIN_CATEGORIES = [
-    "https://izola.vn/tivi.c",
-    "https://izola.vn/tu-lanh.c",
-    "https://izola.vn/may-giat.c",
-    "https://izola.vn/may-lanh.c",
-    "https://izola.vn/may-say-quan-ao.c",
-    "https://izola.vn/tu-dong-tu-mat.c",
-    "https://izola.vn/may-loc-nuoc.c",
-    "https://izola.vn/may-nuoc-nong.c",
-    "https://izola.vn/gia-dung.c",
-    "https://izola.vn/noi-com-dien.c",
-    "https://izola.vn/noi-chien-khong-dau.c",
-    "https://izola.vn/bep-tu-bep-hong-ngoai.c",
-    "https://izola.vn/loa-am-thanh.c",
-    "https://izola.vn/quat-dieu-hoa.c",
-    "https://izola.vn/may-loc-khong-khi.c",
-]
-
 
 def get_vn_now():
     return datetime.now(timezone(timedelta(hours=7)))
@@ -140,12 +121,22 @@ def main():
         context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
         page = context.new_page()
 
-        # 1. Mở trang chủ và tự động gom thêm mọi đường dẫn .c có trong nút "Danh mục"
+        # 1. Mở trang chủ và bấm mở nút "Danh mục" để bung toàn bộ link .c thật trên menu
         page.goto(BASE_URL, wait_until="domcontentloaded", timeout=15000)
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(2000)
+        try:
+            menu_btn = page.get_by_text("Danh mục", exact=True).first
+            if menu_btn.count() > 0:
+                menu_btn.hover()
+                page.wait_for_timeout(500)
+                menu_btn.click()
+                page.wait_for_timeout(1500)
+        except Exception:
+            pass
+
         all_products.update(extract_products_from_dom(page))
 
-        dom_c_links = page.evaluate("""() => {
+        all_cats = page.evaluate("""() => {
             const set = new Set();
             for (const a of document.querySelectorAll('a[href]')) {
                 const href = a.href || '';
@@ -156,23 +147,22 @@ def main():
             return Array.from(set);
         }""")
 
-        all_cats = sorted(set(MAIN_CATEGORIES) | set(dom_c_links))
-        print(f"Tìm thấy {len(all_cats)} danh mục chính (.c) trên Izola. Bắt đầu quét...")
+        all_cats = sorted(set(all_cats))
+        print(f"Bung menu thành công! Tìm thấy {len(all_cats)} danh mục .c thật: {all_cats}")
 
-        # 2. Quét từng danh mục .c và bấm nút "Xem thêm ... kết quả" cho đến khi bung hết toàn bộ sản phẩm
+        # 2. Vào từng danh mục .c và dùng get_by_text('Xem thêm') bấm liên tục đến khi hiện hết sản phẩm
         for idx, cat_url in enumerate(all_cats, 1):
             try:
                 page.goto(cat_url, wait_until="domcontentloaded", timeout=12000)
                 page.wait_for_timeout(1500)
-                for _ in range(25):
-                    btn = page.locator("button:has-text('Xem thêm'), a:has-text('Xem thêm')").first
-                    if btn.count() > 0 and btn.is_visible():
-                        btn.click()
-                        page.wait_for_timeout(900)
+                for _ in range(30):
+                    more_btn = page.locator("text=/Xem thêm\\s+\\d+\\s+kết quả/i").first
+                    if more_btn.count() > 0 and more_btn.is_visible():
+                        more_btn.scroll_into_view_if_needed()
+                        more_btn.click(force=True)
+                        page.wait_for_timeout(1000)
                     else:
                         break
-                page.mouse.wheel(0, 2000)
-                page.wait_for_timeout(400)
                 found = extract_products_from_dom(page)
                 all_products.update(found)
                 print(f"[{idx}/{len(all_cats)}] {cat_url} -> Tổng gom được {len(all_products)} sản phẩm")
