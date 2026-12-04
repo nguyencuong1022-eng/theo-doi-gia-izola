@@ -1,4 +1,5 @@
 import csv
+import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -6,7 +7,6 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 import requests
-from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://izola.vn"
@@ -75,55 +75,32 @@ def fetch_sitemap_urls():
     return sorted(urls)[:MAX_URLS]
 
 
-def parse_price_number(raw):
-    if not raw:
+def valid_price(val):
+    try:
+        num = int(round(float(val)))
+        return num if 100000 <= num <= 500000000 else 0
+    except Exception:
         return 0
-    digits = re.sub(r"[^\d]", "", str(raw))
-    if not digits:
-        return 0
-    val = int(digits)
-    return val if 100000 <= val <= 500000000 else 0
 
 
-def extract_price_from_html(html):
-    soup = BeautifulSoup(html, "lxml")
-    h1 = soup.find("h1")
-    name = h1.get_text(" ", strip=True) if h1 else ""
-    if not name:
-        return "", 0
-
-    price = 0
-    selectors = [
-        "[itemprop='price']",
-        ".special-price .price",
-        ".product-price",
-        ".price-new",
-        ".current-price",
-        ".gia-ban",
-        ".price",
-        "[class*='price']",
-    ]
-    for sel in selectors:
-        for el in soup.select(sel):
-            cls_str = " ".join(el.get("class", [])).lower()
-            if any(k in cls_str for k in ("old", "compare", "del", "through", "gach")):
-                continue
-            candidate = parse_price_number(el.get("content") or el.get_text(" ", strip=True))
-            if candidate > 0:
-                price = candidate
-                break
-        if price > 0:
-            break
-
-    if price <= 0:
-        body_text = soup.get_text(" ", strip=True)
-        for m in re.finditer(r"(\d{1,3}(?:[.,]\d{3})+)\s*(?:đ|₫|VND)", body_text, re.IGNORECASE):
-            candidate = parse_price_number(m.group(1))
-            if candidate > 0:
-                price = candidate
-                break
-
-    return name, price
+def find_price_in_json(obj):
+    if isinstance(obj, dict):
+        # Ưu tiên các trường giá bán thực tế trước giá niêm yết
+        for key in ("sale_price", "special_price", "final_price", "discount_price", "price", "gia_ban", "gia"):
+            if key in obj:
+                p = valid_price(obj[key])
+                if p > 0:
+                    return p
+        for v in obj.values():
+            p = find_price_in_json(v)
+            if p > 0:
+                return p
+    elif isinstance(obj, list):
+        for item in obj:
+            p = find_price_in_json(item)
+            if p > 0:
+                return p
+    return 0
 
 
 def main():
@@ -133,26 +110,76 @@ def main():
 
     print("Đang thu thập danh sách URL từ sitemap izola.vn...")
     url_list = fetch_sitemap_urls()
-    print(f"Sẽ quét {len(url_list)} URL bằng trình duyệt Chromium...")
+    print(f"Sẽ quét {len(url_list)} URL bằng Chromium (nghe lén API + đọc DOM)...")
 
     results = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
+        )
         context = browser.new_context(
+            viewport={"width": 1366, "height": 768},
+            locale="vi-VN",
+            timezone_id="Asia/Ho_Chi_Minh",
             user_agent=(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) "
                 "Chrome/124.0.0.0 Safari/537.36"
             )
         )
+        # Ẩn dấu vết webdriver để vượt qua tường lửa chống bot
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
+
         page = context.new_page()
+        captured_jsons = []
+
+        def on_response(response):
+            try:
+                ct = response.headers.get("content-type", "")
+                if "json" in ct and response.status == 200:
+                    captured_jsons.append(response.json())
+            except Exception:
+                pass
+
+        page.on("response", on_response)
 
         for idx, url in enumerate(url_list, 1):
+            captured_jsons.clear()
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=15000)
-                page.wait_for_timeout(800)
-                name, price = extract_price_from_html(page.content())
+                page.goto(url, wait_until="networkidle", timeout=20000)
+                page.wait_for_timeout(1200)
+
+                # 1. Lấy tên sản phẩm từ thẻ H1 hoặc tiêu đề trang
+                name = ""
+                h1 = page.locator("h1").first
+                if h1.count() > 0:
+                    name = h1.inner_text().strip()
+                if not name:
+                    title = page.title().strip()
+                    name = title.split("|")[0].split("- Izola")[0].strip()
+
+                # 2. Ưu tiên tìm giá từ các gói tin JSON API vừa bắt được
+                price = 0
+                for jdata in captured_jsons:
+                    price = find_price_in_json(jdata)
+                    if price > 0:
+                        break
+
+                # 3. Fallback: đọc trực tiếp toàn bộ chữ hiển thị trên màn hình đã render
+                if price <= 0:
+                    visible_text = page.inner_text("body")
+                    for m in re.finditer(r"(\d{1,3}(?:[.,]\d{3})+)\s*(?:đ|₫|VND)", visible_text, re.IGNORECASE):
+                        digits = re.sub(r"[^\d]", "", m.group(1))
+                        candidate = valid_price(digits)
+                        if candidate > 0:
+                            price = candidate
+                            break
+
+                if idx == 1:
+                    print(f"[KIỂM TRA MẪU #1] URL: {url} | Tên: {name} | Giá: {price} | Số gói JSON: {len(captured_jsons)}")
+
                 if name and price > 0:
                     slug = urlparse(url).path.strip("/").split("/")[-1]
                     sku = slug.split("-")[-1].upper() if "-" in slug else slug
@@ -162,6 +189,7 @@ def main():
                         "price_vnd": price,
                         "url": url,
                     })
+
                 if idx % 100 == 0:
                     print(f"Đã xử lý {idx}/{len(url_list)} URL — Lấy được {len(results)} sản phẩm...")
             except Exception:
