@@ -1,369 +1,135 @@
 date,scraped_at,sku_or_slug,product_name,price_vnd,url
-2026-12-04,2026-12-04 18:10:56,SIM4118C,Bàn ủi hơi nước BEKO SIM4118C,390000,https://izola.vn/ban-ui-hoi-nuoc-beko-sim4118c-SIM4118C
-2026-12-04,2026-12-04 18:10:56,NAG1505,Bàn ủi hơi nước Nagakawa NAG1505,390000,https://izola.vn/ban-ui-hoi-nuoc-nagakawa-nag1505-NAG1505
-2026-12-04,2026-12-04 18:10:56,FV1955E0,Bàn ủi hơi nước Tefal FV1955E0,490000,https://izola.vn/ban-ui-hoi-nuoc-tefal-fv1955e0-FV1955E0
-2026-12-04,2026-12-04 18:10:56,KT17DR1NV,Bình đun siêu tốc Toshiba 1.7 lít KT-17DR1NV,990000,https://izola.vn/binh-dun-sieu-toc-toshiba-17-lit-kt-17dr1nv-KT17DR1NV
-2026-12-04,2026-12-04 18:10:56,IC4200BS,BẾP ĐIỆN TỪ FERROLI IC4200BS,5590000,https://izola.vn/bep-dien-tu-ferroli-ic4200bs-IC4200BS
-2026-12-04,2026-12-04 18:10:56,ETG7266GKR,Bếp ga Electrolux ETG7266GKR,1990000,https://izola.vn/bep-ga-electrolux-etg7266gkr-ETG7266GKR
-2026-12-04,2026-12-04 18:10:56,EHG8251BC,Bếp ga âm Electrolux EHG8251BC,5390000,https://izola.vn/bep-ga-am-electrolux-ehg8251bc-EHG8251BC
-2026-12-04,2026-12-04 18:10:56,EHG8321BC,Bếp ga âm Electrolux EHG8321BC,5890000,https://izola.vn/bep-ga-am-electrolux-ehg8321bc-EHG8321BC
-2026-12-04,2026-12-04 18:10:56,ETG7256GKR,Bếp ga đôi Electrolux ETG7256GKR,1890000,https://izola.vn/bep-ga-doi-electrolux-etg7256gkr-ETG7256GKR
-2026-12-04,2026-12-04 18:10:56,EHG723BA,Bếp gas âm Electrolux EHG723BA,3190000,https://izola.vn/bep-gas-am-electrolux-ehg723ba-EHG723BA
-2026-12-04,2026-12-04 18:10:56,EHG8250BC,Bếp gas âm Electrolux EHG8250BC,5090000,https://izola.vn/bep-gas-am-electrolux-ehg8250bc-EHG8250BC
-2026-12-04,2026-12-04 18:10:56,KG20IFP1,Bếp hồng ngoại đơn Kangaroo KG20IFP1,690000,https://izola.vn/bep-hong-ngoai-don-kangaroo-kg20ifp1-KG20IFP1
-2026-12-04,2026-12-04 18:10:56,KG20IFT2,Bếp hồng ngoại đơn Kangaroo KG20IFT2,890000,https://izola.vn/bep-hong-ngoai-don-kangaroo-kg20ift2-KG20IFT2
-2026-12-04,2026-12-04 18:10:56,KG699G,Bếp nướng điện Kangaroo KG699G,690000,https://izola.vn/-KG699G
-2026-12-04,2026-12-04 18:10:56,LIT60342,Bếp từ 3 vùng nấu Electrolux LIT60342,14190000,https://izola.vn/bep-tu-3-vung-nau-electrolux-lit60342-LIT60342
-2026-12-04,2026-12-04 18:10:56,NZ63B5046FKSV,Bếp từ 3 vùng nấu Samsung NZ63B5046FK/SV,12590000,https://izola.vn/bep-tu-3-vung-nau-samsung-nz63b5046fksv-NZ63B5046FKSV
-2026-12-04,2026-12-04 18:10:56,EIV644,Bếp từ 4 vùng nấu Electrolux EIV644,18190000,https://izola.vn/bep-tu-4-vung-nau-electrolux-eiv644-EIV644
-2026-12-04,2026-12-04 18:10:56,NZ64B5067YYSV,Bếp từ 4 vùng nấu Samsung Bespoke NZ64B5067YY/SV,17790000,https://izola.vn/bep-tu-4-vung-nau-samsung-bespoke-nz64b5067yysv-NZ64B5067YYSV
-2026-12-04,2026-12-04 18:10:56,NZ64B5066FKSV,Bếp từ 4 vùng nấu Samsung NZ64B5066FK/SV,14490000,https://izola.vn/bep-tu-4-vung-nau-samsung-nz64b5066fksv-NZ64B5066FKSV
-2026-12-04,2026-12-04 18:10:56,PPI82560MS,Bếp từ Bosch PPI82560MS,9690000,https://izola.vn/bep-tu-bosch-ppi82560ms-PPI82560MS
-2026-12-04,2026-12-04 18:10:56,E6203IOK,Bếp từ Electrolux âm 3 vùng nấu 60cm E6203IOK,12890000,https://izola.vn/bep-tu-electrolux-am-3-vung-nau-60cm-e6203iok-E6203IOK
-2026-12-04,2026-12-04 18:10:56,LKI640200X,Bếp từ kết hợp lò nướng Electrolux LKI640200X,25090000,https://izola.vn/bep-tu-ket-hop-lo-nuong-electrolux-lki640200x-LKI640200X
-2026-12-04,2026-12-04 18:10:56,EHI7260BB,Bếp từ âm Electrolux EHI7260BB,6490000,https://izola.vn/bep-tu-am-electrolux-ehi7260bb-EHI7260BB
-2026-12-04,2026-12-04 18:10:56,EHI7280BB,Bếp từ đôi Electrolux EHI7280BB,5190000,https://izola.vn/bep-tu-doi-electrolux-ehi7280bb-EHI7280BB
-2026-12-04,2026-12-04 18:10:56,DS3502P,Bếp từ đôi Teka DS3502-P,3390000,https://izola.vn/bep-tu-doi-teka-ds3502-p-DS3502P
-2026-12-04,2026-12-04 18:10:56,KG438I,Bếp từ đôi lắp âm Kangaroo KG438I,2790000,https://izola.vn/bep-tu-doi-lap-am-kangaroo-kg438i-KG438I
-2026-12-04,2026-12-04 18:10:56,KGIC38D1C,Bếp từ đôi lắp âm Kangaroo KGIC38D1C,2500000,https://izola.vn/bep-tu-doi-lap-am-kangaroo-kgic38d1c-KGIC38D1C
-2026-12-04,2026-12-04 18:10:56,ETD29MKB,Bếp từ đơn Electrolux ETD29MKB,1290000,https://izola.vn/bep-tu-don-electrolux-etd29mkb-ETD29MKB
-2026-12-04,2026-12-04 18:10:56,ETD29MKC,Bếp từ đơn Electrolux ETD29MKC 2000W,1290000,https://izola.vn/bep-tu-don-electrolux-etd29mkc-2000w-ETD29MKC
-2026-12-04,2026-12-04 18:10:56,KG18IC1,Bếp từ đơn Kangaroo KG18IC1,1090000,https://izola.vn/bep-tu-don-kangaroo-kg18ic1-KG18IC1
-2026-12-04,2026-12-04 18:10:56,KG20IC3,Bếp từ đơn Kangaroo KG20IC3,1390000,https://izola.vn/bep-tu-don-kangaroo-kg20ic3-KG20IC3
-2026-12-04,2026-12-04 18:10:56,KG352N,Bếp từ đơn Kangaroo KG352N,1190000,https://izola.vn/bep-tu-don-kangaroo-kg352n-KG352N
-2026-12-04,2026-12-04 18:10:56,ETD42SKA,Bếp điện từ Electrolux ETD42SKA,2090000,https://izola.vn/bep-dien-tu-electrolux-etd42ska-ETD42SKA
-2026-12-04,2026-12-04 18:10:56,ETD42SKR,Bếp điện từ Electrolux ETD42SKR,2090000,https://izola.vn/bep-dien-tu-electrolux-etd42skr-ETD42SKR
-2026-12-04,2026-12-04 18:10:56,ETD42SKS,Bếp điện từ Electrolux ETD42SKS,2390000,https://izola.vn/bep-dien-tu-electrolux-etd42sks-ETD42SKS
-2026-12-04,2026-12-04 18:10:56,IC4200BN,Bếp điện từ Ferroli IC4200BN,5490000,https://izola.vn/bep-dien-tu-ferroli-ic4200bn-IC4200BN
-2026-12-04,2026-12-04 18:10:56,ID4000BN,Bếp điện từ Ferroli ID4000BN,5490000,https://izola.vn/bep-dien-tu-ferroli-id4000bn-ID4000BN
-2026-12-04,2026-12-04 18:10:56,IZC72310,Bếp điện từ TEKA IZC 72310 MSP BK,14390000,https://izola.vn/bep-dien-tu-teka-izc-72310-msp-bk-IZC72310
-2026-12-04,2026-12-04 18:10:56,IC20R1SV,Bếp điện từ Toshiba IC-20R1SV,1090000,https://izola.vn/bep-dien-tu-toshiba-ic-20r1sv-IC20R1SV
-2026-12-04,2026-12-04 18:10:56,IC20R2SV,Bếp điện từ Toshiba IC-20R2SV,1190000,https://izola.vn/bep-dien-tu-toshiba-ic-20r2sv-IC20R2SV
-2026-12-04,2026-12-04 18:10:56,ID4000BS,Bếp điện từ đôi Ferroli ID4000BS,5590000,https://izola.vn/bep-dien-tu-doi-ferroli-id4000bs-ID4000BS
-2026-12-04,2026-12-04 18:10:56,SHB8100,Bếp đôi điện từ Sunhouse SHB8100,2590000,https://izola.vn/bep-doi-dien-tu-sunhouse-shb8100-SHB8100
-2026-12-04,2026-12-04 18:10:56,SHB81012,Bếp đôi điện từ Sunhouse SHB81012,3190000,https://izola.vn/bep-doi-dien-tu-sunhouse-shb81012-SHB81012
-2026-12-04,2026-12-04 18:10:56,SHB82022,Bếp đôi điện từ Sunhouse SHB82022,3690000,https://izola.vn/bep-doi-dien-tu-sunhouse-shb82022-SHB82022
-2026-12-04,2026-12-04 18:10:56,HWB650DXV,Bộ loa thanh Samsung HW-B650D/XV 370W,4700000,https://izola.vn/bo-loa-thanh-samsung-hw-b650dxv-370w-HWB650DXV
-2026-12-04,2026-12-04 18:10:56,HWB750DXV,Bộ loa thanh Samsung HW-B750D/XV 400W,6650000,https://izola.vn/bo-loa-thanh-samsung-hw-b750dxv-400w-HWB750DXV
-2026-12-04,2026-12-04 18:10:56,HWC450XV,Bộ loa thanh Samsung HW-C450/XV 300W,2090000,https://izola.vn/bo-loa-thanh-samsung-hw-c450xv-300w-HWC450XV
-2026-12-04,2026-12-04 18:10:56,HWQ600CXV,Bộ loa thanh Samsung HW-Q600C/XV 360W,2990000,https://izola.vn/bo-loa-thanh-samsung-hw-q600cxv-360w-HWQ600CXV
-2026-12-04,2026-12-04 18:10:56,HWQ990DXV,Bộ loa thanh Samsung HW-Q990D/XV 656W,14090000,https://izola.vn/bo-loa-thanh-samsung-hw-q990dxv-656w-HWQ990DXV
-2026-12-04,2026-12-04 18:10:56,EQACF01TXWV,Cây nước nóng lạnh Electrolux EQACF01TXWV,3390000,https://izola.vn/cay-nuoc-nong-lanh-electrolux-eqacf01txwv-EQACF01TXWV
-2026-12-04,2026-12-04 18:10:56,EQALF01TXWV,Cây nước nóng lạnh Electrolux EQALF01TXWV,3290000,https://izola.vn/cay-nuoc-nong-lanh-electrolux-eqalf01txwv-EQALF01TXWV
-2026-12-04,2026-12-04 18:10:56,EQAXF01BXBV,Cây nước nóng lạnh Electrolux EQAXF01BXBV,3890000,https://izola.vn/cay-nuoc-nong-lanh-electrolux-eqaxf01bxbv-EQAXF01BXBV
-2026-12-04,2026-12-04 18:10:56,KG32N,Cây nước nóng lạnh Kangaroo KG32N,1790000,https://izola.vn/cay-nuoc-nong-lanh-kangaroo-kg32n-KG32N
-2026-12-04,2026-12-04 18:10:56,KG35A2,Cây nước nóng lạnh Kangaroo KG35A2,1790000,https://izola.vn/may-lam-nong-lanh-nuoc-uong-kangaroo-kg35a2-KG35A2
-2026-12-04,2026-12-04 18:10:56,KG36A2,Cây nước nóng lạnh Kangaroo KG36A2 585W,2890000,https://izola.vn/cay-nuoc-nong-lanh-kangaroo-kg36a2-585w-KG36A2
-2026-12-04,2026-12-04 18:10:56,KG41W,Cây nước nóng lạnh Kangaroo KG41W,3690000,https://izola.vn/cay-nuoc-nong-lanh-kangaroo-kg41w-KG41W
-2026-12-04,2026-12-04 18:10:56,KG60A3,Cây nước nóng lạnh Kangaroo KG60A3,4190000,https://izola.vn/cay-nuoc-nong-lanh-kangaroo-kg60a3-KG60A3
-2026-12-04,2026-12-04 18:10:56,KG64A3,Cây nước nóng lạnh Kangaroo KG64A3 585W,3990000,https://izola.vn/cay-nuoc-nong-lanh-kangaroo-kg64a3-585w-KG64A3
-2026-12-04,2026-12-04 18:10:56,KG65A3,Cây nước nóng lạnh Kangaroo KG65A3,5590000,https://izola.vn/cay-nuoc-nong-lanh-kangaroo-kg65a3-KG65A3
-2026-12-04,2026-12-04 18:10:56,RWFW1664TVK1,Cây nước nóng lạnh Toshiba RWF-W1664TV(K1),2990000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1664tvk1-RWFW1664TVK1
-2026-12-04,2026-12-04 18:10:56,RWFW1664TVW1,Cây nước nóng lạnh Toshiba RWF-W1664TV(W1),2990000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1664tvw1-RWFW1664TVW1
-2026-12-04,2026-12-04 18:10:56,RWFW1669BVK1,Cây nước nóng lạnh Toshiba RWF-W1669BV(K1),3990000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1669bvk1-RWFW1669BVK1
-2026-12-04,2026-12-04 18:10:56,RWFW1669BVW1,Cây nước nóng lạnh Toshiba RWF-W1669BV(W1),3890000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1669bvw1-RWFW1669BVW1
-2026-12-04,2026-12-04 18:10:56,RWFW1830BVK,Cây nước nóng lạnh Toshiba RWF-W1830BV(K),4790000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1830bvk-RWFW1830BVK
-2026-12-04,2026-12-04 18:10:56,RWFW1917TVK,Cây nước nóng lạnh Toshiba RWF-W1917TV(K),2490000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1917tvk-RWFW1917TVK
-2026-12-04,2026-12-04 18:10:56,43Z85,Google Tivi Coocaa Full HD 43 Inch 43Z85,4650000,https://izola.vn/google-tivi-coocaa-full-hd-43-inch-43z85-43Z85
-2026-12-04,2026-12-04 18:10:56,L65MBAPSEA,Google Tivi QLED Xiaomi A Pro 4K 65 inch L65MB-APSEA,11200000,https://izola.vn/google-tivi-qled-xiaomi-a-pro-4k-65-inch-l65mb-apsea-L65MBAPSEA
-2026-12-04,2026-12-04 18:10:56,55S20M2,Google Tivi Sony 4K 55 inch K-55S20M2,12900000,https://izola.vn/google-tivi-sony-4k-55-inch-k-55s20m2-55S20M2
-2026-12-04,2026-12-04 18:10:56,65P6K,Google Tivi TCL 4K 65 inch 65P6K,9500000,https://izola.vn/google-tivi-tcl-4k-65-inch-65p6k-65P6K
-2026-12-04,2026-12-04 18:10:56,75XR90,Google tivi Mini LED Sony 4K 75 inch K-75XR90,63000000,https://izola.vn/google-tivi-mini-led-sony-4k-75-inch-k-75xr90-75XR90
-2026-12-04,2026-12-04 18:10:56,50S30,Google tivi Sony 4K 50 inch K-50S30,13150000,https://izola.vn/google-tivi-sony-4k-50-inch-k-50s30-50S30
-2026-12-04,2026-12-04 18:10:56,55S30,Google tivi Sony 4K 55 inch K-55S30,14100000,https://izola.vn/google-tivi-sony-4k-55-inch-k-55s30-55S30
-2026-12-04,2026-12-04 18:10:56,65S30,Google tivi Sony 4K 65 inch K-65S30,18100000,https://izola.vn/google-tivi-sony-4k-65-inch-k-65s30-65S30
-2026-12-04,2026-12-04 18:10:56,75S30,Google tivi Sony 4K 75 inch K-75S30,26900000,https://izola.vn/google-tivi-sony-4k-75-inch-k-75s30-75S30
-2026-12-04,2026-12-04 18:10:56,55P638,Google tivi TCL LED 4K 55 inch 55P638,7250000,https://izola.vn/smart-tivi-tcl-4k-55p638-55-inch-google-tv-55P638
-2026-12-04,2026-12-04 18:10:56,AMORE9CN,Hoạt động siêu êm Quiet Chế độ,5850000,https://izola.vn/may-lanh-gree-10-hp-amore9cn-AMORE9CN
-2026-12-04,2026-12-04 18:10:56,AMORE24CN,Hoạt động siêu êm Quiet Chế độ,17700000,https://izola.vn/may-lanh-gree-25-hp-amore24cn-AMORE24CN
-2026-12-04,2026-12-04 18:10:56,HWLS60DXV,Loa Samsung Khung Tranh Music Frame HW-LS60D/XV 120W,2700000,https://izola.vn/loa-samsung-khung-tranh-music-frame-hw-ls60dxv-120w-HWLS60DXV
-2026-12-04,2026-12-04 18:10:56,HWB450FXV,Loa Thanh Samsung HW-B450F/XV 300W,1700000,https://izola.vn/loa-thanh-samsung-hw-b450fxv-300w-HWB450FXV
-2026-12-04,2026-12-04 18:10:56,HWB650FXV,Loa Thanh Samsung HW-B650F/XV 370W,4700000,https://izola.vn/loa-thanh-samsung-hw-b650fxv-370w-HWB650FXV
-2026-12-04,2026-12-04 18:10:56,HWQ600FXV,Loa Thanh Samsung HW-Q600F/XV 380W,2800000,https://izola.vn/loa-thanh-samsung-hw-q600fxv-380w-HWQ600FXV
-2026-12-04,2026-12-04 18:10:56,HWQ990FXV,Loa Thanh Samsung HW-Q990F/XV 756W,14900000,https://izola.vn/loa-thanh-samsung-hw-q990fxv-756w-HWQ990FXV
-2026-12-04,2026-12-04 18:10:56,HWQS700FXV,Loa Thanh Samsung HW-QS700F/XV 345W,7600000,https://izola.vn/loa-thanh-samsung-hw-qs700fxv-345w-HWQS700FXV
-2026-12-04,2026-12-04 18:10:56,HWS60DXV,Loa Thanh Samsung HW-S60D/XV 200W,6290000,https://izola.vn/loa-thanh-samsung-hw-s60dxv-200w-HWS60DXV
-2026-12-04,2026-12-04 18:10:56,HWS700DXV,Loa Thanh Samsung HW-S700D/XV 250W,3000000,https://izola.vn/loa-thanh-samsung-hw-s700dxv-250w-HWS700DXV
-2026-12-04,2026-12-04 18:10:56,MXT40XV,Loa Tháp Samsung MX-T40/XV,1200000,https://izola.vn/loa-thap-samsung-mx-t40xv-MXT40XV
-2026-12-04,2026-12-04 18:10:56,TS10G250N,Loa kéo Dalton TS-10G250N,4190000,https://izola.vn/loa-keo-dalton-ts-10g250n-TS10G250N
-2026-12-04,2026-12-04 18:10:56,TS10G300X,Loa kéo Dalton TS-10G300X,4990000,https://izola.vn/loa-keo-dalton-ts-10g300x-TS10G300X
-2026-12-04,2026-12-04 18:10:56,TS12G380N,Loa kéo Dalton TS-12G380N,4350000,https://izola.vn/loa-keo-dalton-ts-12g380n-TS12G380N
-2026-12-04,2026-12-04 18:10:56,HWT420XV,Loa thanh Samsung HW-T420/XV 150W,900000,https://izola.vn/loa-thanh-samsung-hw-t420xv-150w-HWT420XV
-2026-12-04,2026-12-04 18:10:56,MXT70XV,Loa tháp Samsung MX-T70/XV,3850000,https://izola.vn/loa-thap-samsung-mx-t70xv-MXT70XV
-2026-12-04,2026-12-04 18:10:56,MS3STQ20SEBK,Lò nướng có hấp Toshiba MS3-STQ20SE(BK) 20 lít,6090000,https://izola.vn/lo-nuong-co-hap-toshiba-ms3-stq20sebk-20-lit-MS3STQ20SEBK
-2026-12-04,2026-12-04 18:10:56,ERSM20W1VN,Lò vi sóng Toshiba ER-SM20(W1)VN 20 lít,1590000,https://izola.vn/lo-vi-song-toshiba-er-sm20w1vn-20-lit-ERSM20W1VN
-2026-12-04,2026-12-04 18:10:56,ERSS23W1VN,Lò vi sóng Toshiba ER-SS23(W1)VN 23 lít,2190000,https://izola.vn/lo-vi-song-toshiba-er-ss23w1vn-23-lit-ERSS23W1VN
-2026-12-04,2026-12-04 18:10:56,MG23K3515ASSV,Lò vi sóng có nướng Samsung MG23K3515AS/SV 23 Lít,2390000,https://izola.vn/lo-vi-song-co-nuong-samsung-mg23k3515assv-23-lit-MG23K3515ASSV
-2026-12-04,2026-12-04 18:10:56,HWMF885ADG,Máy giặt Funiki Inverter 8.5 kg HWM-F885ADG,9702000,https://izola.vn/may-giat-funiki-inverter-85-kg-hwm-f885adg-HWMF885ADG
-2026-12-04,2026-12-04 18:10:56,HSC09TMU,Màn hình hiển thị nhiệt độ trê,7722000,https://izola.vn/may-lanh-funiki-1-hp-hsc09tmu-HSC09TMU
-2026-12-04,2026-12-04 18:10:56,AMORE12CN,Màn hình hiển thị nhiệt độ trê,8090000,https://izola.vn/may-lanh-gree-15hp-amore12cn-AMORE12CN
-2026-12-04,2026-12-04 18:10:56,T2109NT1G,Máy giặt LG 9 Kg T2109NT1G,4000000,https://izola.vn/may-giat-lg-9-kg-t2109nt1g-T2109NT1G
-2026-12-04,2026-12-04 18:10:56,FV1410S4M1,Máy giặt LG AI DD Inverter 10 kg FV1410S4M1,14490000,https://izola.vn/may-giat-lg-ai-dd-inverter-10-kg-fv1410s4m1-FV1410S4M1
-2026-12-04,2026-12-04 18:10:56,FV1410S4W1,Máy giặt LG AI DD Inverter 10 kg FV1410S4W1,14270000,https://izola.vn/may-giat-lg-ai-dd-inverter-10-kg-fv1410s4w1-FV1410S4W1
-2026-12-04,2026-12-04 18:10:56,FB1209S6W1,Máy giặt LG Inverter 9 kg FB1209S6W1,6050000,https://izola.vn/may-giat-lg-inverter-9-kg-fb1209s6w1-FB1209S6W1
-2026-12-04,2026-12-04 18:10:56,TWT21BU105UWVMG,Máy giặt Toshiba Inverter 9.5 kg TW-T21BU105UWV(MG),7890000,https://izola.vn/may-giat-toshiba-inverter-95-kg-tw-t21bu105uwvmg-TWT21BU105UWVMG
-2026-12-04,2026-12-04 18:10:56,FV1411D4B,Máy giặt sấy LG Inverter giặt 11 kg - sấy 7 kg FV1411D4B,9300000,https://izola.vn/may-giat-say-lg-inverter-giat-11-kg-say-7-kg-fv1411d4b-FV1411D4B
-2026-12-04,2026-12-04 18:10:56,EC412DB,Máy hút bụi Electrolux EC41-2DB,2690000,https://izola.vn/may-hut-bui-electrolux-ec41-2db-EC412DB
-2026-12-04,2026-12-04 18:10:56,TY9639WO,Máy hút bụi cầm tay không dây Tefal TY9639WO,2990000,https://izola.vn/may-hut-bui-cam-tay-khong-day-tefal-ty9639wo-TY9639WO
-2026-12-04,2026-12-04 18:10:56,VC18M2120SBSV,Máy hút bụi dạng hộp Samsung VC18M2120SB/SV,1590000,https://izola.vn/may-hut-bui-dang-hop-samsung-vc18m2120sbsv-VC18M2120SBSV
-2026-12-04,2026-12-04 18:10:56,TY9890WO,Máy hút bụi không dây Tefal TY9890WO,6890000,https://izola.vn/may-hut-bui-khong-day-tefal-ty9890wo-TY9890WO
-2026-12-04,2026-12-04 18:10:56,NK24M5070BSUR,Máy hút mùi Samsung NK24M5070BS/UR,8790000,https://izola.vn/may-hut-mui-samsung-nk24m5070bsur-NK24M5070BSUR
-2026-12-04,2026-12-04 18:10:56,NK36CB665WWHSV,Máy hút mùi áp tường Samsung Bespoke NK36CB665WWHSV,16590000,https://izola.vn/may-hut-mui-ap-tuong-samsung-bespoke-nk36cb665wwhsv-NK36CB665WWHSV
-2026-12-04,2026-12-04 18:10:56,FYCT10V,Máy hút ẩm Panasonic F-YCT10V,5190000,https://izola.vn/may-hut-am-panasonic-f-yct10v-FYCT10V
-2026-12-04,2026-12-04 18:10:56,MXHG6401KRA,Máy làm sữa hạt đa năng Panasonic MX-HG6401KRA,2690000,https://izola.vn/may-lam-sua-hat-da-nang-panasonic-mx-hg6401kra-MXHG6401KRA
-2026-12-04,2026-12-04 18:10:56,SHD5260,Máy làm sữa hạt đa năng Sunhouse SHD5260,1190000,https://izola.vn/may-lam-sua-hat-da-nang-sunhouse-shd5260-SHD5260
-2026-12-04,2026-12-04 18:10:56,BL967B66,Máy làm sữa hạt đa năng Tefal BL967B66,2290000,https://izola.vn/may-lam-sua-hat-da-nang-tefal-bl967b66-BL967B66
-2026-12-04,2026-12-04 18:10:56,AQARV10QA3,Máy lạnh AQUA Inverter 1 HP AQA-RV10QA3,5450000,https://izola.vn/may-lanh-aqua-inverter-1-hp-aqa-rv10qa3-AQARV10QA3
-2026-12-04,2026-12-04 18:10:56,AW10CAA4DI3VN,Máy lạnh AUX Inverter 1 HP AW10CAA4DI-3VN,4500000,https://izola.vn/may-lanh-aux-inverter-1-hp-aw10caa4di-3vn-AW10CAA4DI3VN
-2026-12-04,2026-12-04 18:10:56,THT1C12INVFA,Máy lạnh Akino Inverter 1.5 HP TH-T1C12INVFA,5750000,https://izola.vn/may-lanh-akino-inverter-15-hp-th-t1c12invfa-THT1C12INVFA
-2026-12-04,2026-12-04 18:10:56,AQARV18QEU,Máy lạnh Aqua Inverter 2 HP AQA-RV18QEU,10690000,https://izola.vn/may-lanh-aqua-inverter-2hp-aqa-rv18qeurv18qen-AQARV18QEU
-2026-12-04,2026-12-04 18:10:56,SC24FS33,Máy lạnh Casper 2.5 HP SC-24FS33,11900000,https://izola.vn/may-lanh-casper-25-hp-sc-24fs33-SC24FS33
-2026-12-04,2026-12-04 18:10:56,GC09IB36,Máy lạnh Casper Inverter 1 HP GC-09IB36,4850000,https://izola.vn/may-lanh-casper-inverter-1-hp-gc-09ib36-GC09IB36
-2026-12-04,2026-12-04 18:10:56,JC09IU36,Máy lạnh Casper Inverter 1 HP JC-09IU36,6990000,https://izola.vn/may-lanh-casper-inverter-1-hp-jc-09iu36-JC09IU36
-2026-12-04,2026-12-04 18:10:56,TC24IS36,Máy lạnh Casper Inverter 2.5 HP TC-24IS36,12900000,https://izola.vn/may-lanh-casper-inverter-25-hp-tc-24is36-TC24IS36
-2026-12-04,2026-12-04 18:10:56,CFS10VGPF,Máy lạnh Comfee Inverter 1 HP CFS-10VGPF,4900000,https://izola.vn/may-lanh-comfee-inverter-1-hp-cfs-10vgpf-CFS10VGPF
-2026-12-04,2026-12-04 18:10:56,CFS13VGDF,Máy lạnh Comfee Inverter 1.5 HP CFS-13VGDF,5800000,https://izola.vn/may-lanh-comfee-inverter-15-hp-cfs-13vgdf-CFS13VGDF
-2026-12-04,2026-12-04 18:10:56,CFS18VGPF,Máy lạnh Comfee Inverter 2 HP CFS-18VGPF,8750000,https://izola.vn/may-lanh-comfee-inverter-2-hp-cfs-18vgpf-CFS18VGPF
-2026-12-04,2026-12-04 18:10:56,FTKB25ZVMV,Máy lạnh Daikin Inverter 1 HP FTKB25ZVMV,11990000,https://izola.vn/may-lanh-daikin-inverter-1-hp-ftkb25zvmv-FTKB25ZVMV
-2026-12-04,2026-12-04 18:10:56,FTKF60XVMV,Máy lạnh Daikin Inverter 2.5 HP FTKF60XVMV,23390000,https://izola.vn/may-lanh-daikin-inverter-25-hp-ftkf60xvmv-FTKF60XVMV
-2026-12-04,2026-12-04 18:10:56,HSC09TMUM6,Máy lạnh Funiki 1 HP HSC09TMU.M6,4390000,https://izola.vn/may-lanh-funiki-1-hp-hsc09tmum6-HSC09TMUM6
-2026-12-04,2026-12-04 18:10:56,HSC12TMUM6,Máy lạnh Funiki 1.5 HP HSC12TMU.M6,5690000,https://izola.vn/may-lanh-funiki-15-hp-hsc12tmum6-HSC12TMUM6
-2026-12-04,2026-12-04 18:10:56,HSC18TMUM6,Máy lạnh Funiki 2 HP HSC18TMU.M6,8790000,https://izola.vn/may-lanh-funiki-2-hp-hsc18tmum6-HSC18TMUM6
-2026-12-04,2026-12-04 18:10:56,HSC24TMUM6,Máy lạnh Funiki 2.5 HP HSC24TMU.M6,12290000,https://izola.vn/may-lanh-funiki-25-hp-hsc24tmum6-HSC24TMUM6
-2026-12-04,2026-12-04 18:10:56,HIC09TMUST3,Máy lạnh Funiki Inverter 1 HP HIC09TMU.ST3,5290000,https://izola.vn/may-lanh-funiki-inverter-1-hp-hic09tmust3-HIC09TMUST3
-2026-12-04,2026-12-04 18:10:56,HIC18TMUST3,Máy lạnh Funiki Inverter 2 HP HIC18TMU.ST3,10190000,https://izola.vn/may-lanh-funiki-inverter-2-hp-hic18tmust3-HIC18TMUST3
-2026-12-04,2026-12-04 18:10:56,AS10CR4RYDDJ02,Máy lạnh Hisense 1 HP AS-10CR4RYDDJ02,5590000,https://izola.vn/may-lanh-hisense-1-hp-as-10cr4ryddj02-AS10CR4RYDDJ02
-2026-12-04,2026-12-04 18:10:56,AS18CR4RXADB00,Máy lạnh Hisense 2 HP AS-18CR4RXADB00,8590000,https://izola.vn/may-lanh-hisense-2-hp-as-18cr4rxadb00-AS18CR4RXADB00
-2026-12-04,2026-12-04 18:10:56,IDC09M1,Máy lạnh LG Inverter 1 HP IDC09M1,7890000,https://izola.vn/may-lanh-lg-inverter-1-hp-idc09m1-IDC09M1
-2026-12-04,2026-12-04 18:10:56,MSAFII10CRN8,Máy lạnh Midea 1 HP MSAFII-10CRN8,4490000,https://izola.vn/may-lanh-midea-1-hp-msafii-10crn8-MSAFII10CRN8
-2026-12-04,2026-12-04 18:10:56,MSAFII13CRN8,Máy lạnh Midea 1.5 HP MSAFII-13CRN8,5590000,https://izola.vn/may-lanh-midea-15-hp-msafii-13crn8-MSAFII13CRN8
-2026-12-04,2026-12-04 18:10:56,MSAFII18CRN8,Máy lạnh Midea 2 HP MSAFII-18CRN8,8390000,https://izola.vn/may-lanh-midea-2-hp-msafii-18crn8-MSAFII18CRN8
-2026-12-04,2026-12-04 18:10:56,MSAFII24CRN8,Máy lạnh Midea 2.5 HP MSAFII-24CRN8,10890000,https://izola.vn/may-lanh-midea-25-hp-msafii-24crn8-MSAFII24CRN8
-2026-12-04,2026-12-04 18:10:56,MAG10CDN8,Máy lạnh Midea Inverter 1 HP MAG-10CDN8,4990000,https://izola.vn/may-lanh-midea-inverter-1-hp-mag-10cdn8-MAG10CDN8
-2026-12-04,2026-12-04 18:10:56,MSCE10CRFN8,Máy lạnh Midea Inverter 1 HP MSCE-10CRFN8,5190000,https://izola.vn/may-lanh-midea-inverter-1-hp-msce-10crfn8-MSCE10CRFN8
-2026-12-04,2026-12-04 18:10:56,MSYJY25VF,Máy lạnh Mitsubishi Electric Inverter 1 HP MSY-JY25VF,10390000,https://izola.vn/may-lanh-mitsubishi-electric-inverter-1-hp-msy-jy25vf-MSYJY25VF
-2026-12-04,2026-12-04 18:10:56,MSYJY35VF,Máy lạnh Mitsubishi Electric Inverter 1.5 HP MSY-JY35VF,10790000,https://izola.vn/may-lanh-mitsubishi-electric-inverter-15-hp-msy-jy35vf-MSYJY35VF
-2026-12-04,2026-12-04 18:10:56,NISC09R2U51,Máy lạnh Nagakawa Inverter 1 HP NIS-C09R2U51,6490000,https://izola.vn/may-lanh-nagakawa-inverter-1-hp-nis-c09r2u51-NISC09R2U51
-2026-12-04,2026-12-04 18:10:56,NISC12R2U51,Máy lạnh Nagakawa Inverter 1.5 HP NIS-C12R2U51,7790000,https://izola.vn/may-lanh-nagakawa-inverter-15-hp-nis-c12r2u51-NISC12R2U51
-2026-12-04,2026-12-04 18:10:56,RT9TABT,Máy lạnh Reetech 1 HP RT9-TA-BT,4690000,https://izola.vn/may-lanh-reetech-1-hp-rt9-ta-bt-RT9TABT
-2026-12-04,2026-12-04 18:10:56,RT9TBBT,Máy lạnh Reetech 1 HP RT9-TB-BT,4090000,https://izola.vn/may-lanh-reetech-1-hp-rt9-tb-bt-RT9TBBT
-2026-12-04,2026-12-04 18:10:56,RT12TBBT,Máy lạnh Reetech 1.5 HP RT12-TB-BT,5290000,https://izola.vn/may-lanh-reetech-15-hp-rt12-tb-bt-RT12TBBT
-2026-12-04,2026-12-04 18:10:56,RT24BKBT,Máy lạnh Reetech 2.5 HP RT24-BK-BT,11890000,https://izola.vn/may-lanh-reetech-25-hp-rt24-bk-bt-RT24BKBT
-2026-12-04,2026-12-04 18:10:56,RT24TBBT,Máy lạnh Reetech 2.5 HP RT24-TB-BT,11890000,https://izola.vn/may-lanh-reetech-25-hp-rt24-tb-bt-RT24TBBT
-2026-12-04,2026-12-04 18:10:56,AR09TYHQASINSV,Máy lạnh Samsung Inverter 1 HP AR09TYHQASIN/SV,6190000,https://izola.vn/may-lanh-samsung-inverter-1-hp-ar09tyhqasinsv-AR09TYHQASINSV
-2026-12-04,2026-12-04 18:10:56,AR13DYHZAWKNSV,Máy lạnh Samsung Inverter 1.5 HP AR13DYHZAWKXN/SV,7090000,https://izola.vn/may-lanh-samsung-inverter-15-hp-ar13dyhzawkxnsv-AR13DYHZAWKNSV
-2026-12-04,2026-12-04 18:10:56,APSAPO120MORANDI,Máy lạnh Sumikura 1.5 HP APS/APO-120/Morandi,5300000,https://izola.vn/may-lanh-sumikura-15-hp-apsapo-120morandi-APSAPO120Morandi
-2026-12-04,2026-12-04 18:10:56,APSAPO180,Máy lạnh Sumikura 2 HP APS/APO-180,8850000,https://izola.vn/may-lanh-sumikura-2-hp-apsapo-180-APSAPO180
-2026-12-04,2026-12-04 18:10:56,APSAPO180MORANDI,Máy lạnh Sumikura 2 HP APS/APO-180 MORANDI,8550000,https://izola.vn/may-lanh-sumikura-2-hp-apsapo-180-morandi-APSAPO180MORANDI
-2026-12-04,2026-12-04 18:10:56,APSAPO240MORANDI,Máy lạnh Sumikura 2.5 HP APS/APO240 MORANDI,8550000,https://izola.vn/may-lanh-sumikura-25-hp-apsapo240-morandi-APSAPO240MORANDI
-2026-12-04,2026-12-04 18:10:56,APSAPO180TOKYO,Máy lạnh Sumikura Inverter 2 HP APS/APO-180/TOKYO,10000000,https://izola.vn/may-lanh-sumikura-inverter-2-hp-apsapo-180tokyo-APSAPO180TOKYO
-2026-12-04,2026-12-04 18:10:56,TEP13CSDF1I,Máy lạnh TCL Inverter 1.5 HP TEP-13CSD/F1I,7990000,https://izola.vn/may-lanh-tcl-inverter-15-hp-tep-13csdf1i-TEP13CSDF1I
-2026-12-04,2026-12-04 18:10:56,RASH10S5KCV2GV,Máy lạnh Toshiba Inverter 1 HP RAS-H10S5KCV2G-V,11490000,https://izola.vn/may-lanh-toshiba-inverter-1-hp-ras-h10s5kcv2g-v-RASH10S5KCV2GV
-2026-12-04,2026-12-04 18:10:56,FP15EHA,Máy lọc không khí Panasonic F-P15EHA,2590000,https://izola.vn/may-loc-khong-khi-panasonic-f-p15eha-FP15EHA
-2026-12-04,2026-12-04 18:10:56,FPXU70A,Máy lọc không khí Panasonic F-PXU70A,8990000,https://izola.vn/may-loc-khong-khi-panasonic-f-pxu70a-FPXU70A
-2026-12-04,2026-12-04 18:10:56,TWPH2396SVNW,Máy lọc nước RO Toshiba TWP-H2396SVN(W),6090000,https://izola.vn/may-loc-nuoc-ro-toshiba-twp-h2396svnw-TWPH2396SVNW
-2026-12-04,2026-12-04 18:10:56,TWPW2396SVNM,Máy lọc nước nóng lạnh RO TWP-W2396SVN(M),6890000,https://izola.vn/may-loc-nuoc-nong-lanh-ro-twp-w2396svnm-TWPW2396SVNM
-2026-12-04,2026-12-04 18:10:56,RWFW1830UVBVT,Máy lọc nước nóng lạnh Toshiba RWF-W1830UVBV(T),5290000,https://izola.vn/may-loc-nuoc-nong-lanh-toshiba-rwf-w1830uvbvt-RWFW1830UVBVT
-2026-12-04,2026-12-04 18:10:56,DW60CB750FAPSV,Máy rửa chén độc lập Samsung Bespoke DW60CB750FAP/SV,17390000,https://izola.vn/may-rua-chen-doc-lap-samsung-bespoke-dw60cb750fapsv-DW60CB750FAPSV
-2026-12-04,2026-12-04 18:10:56,DW60CG550FSGSV,Máy rửa chén độc lập Samsung DW60CG550FSG/SV,12490000,https://izola.vn/may-rua-chen-doc-lap-samsung-dw60cg550fsgsv-DW60CG550FSGSV
-2026-12-04,2026-12-04 18:10:56,EDH804H5WB,Máy sấy bơm nhiệt Electrolux 8 Kg EDH804H5WB,15190000,https://izola.vn/may-say-bom-nhiet-electrolux-8-kg-edh804h5wb-EDH804H5WB
-2026-12-04,2026-12-04 18:10:56,DVHP50B,Máy sấy bơm nhiệt LG 10.5 kg DVHP50B,14350000,https://izola.vn/may-say-bom-nhiet-lg-105-kg-dvhp50b-DVHP50B
-2026-12-04,2026-12-04 18:10:56,DVHP09B,Máy sấy bơm nhiệt LG 9 kg DVHP09B,13200000,https://izola.vn/may-say-bom-nhiet-lg-9-kg-dvhp09b-DVHP09B
-2026-12-04,2026-12-04 18:10:56,DVHP09W,Máy sấy bơm nhiệt LG 9 kg DVHP09W,14990000,https://izola.vn/may-say-bom-nhiet-lg-9-kg-dvhp09w-DVHP09W
-2026-12-04,2026-12-04 18:10:56,NHEH95JD1BV,Máy sấy bơm nhiệt Panasonic 9.5 kg NH-EH95JD1BV,17290000,https://izola.vn/may-say-bom-nhiet-panasonic-95-kg-nh-eh95jd1bv-NHEH95JD1BV
-2026-12-04,2026-12-04 18:10:56,DV17B9750CVSV,Máy sấy bơm nhiệt Samsung Bespoke AI 17 kg DV17B9750CV/SV,18390000,https://izola.vn/may-say-bom-nhiet-samsung-bespoke-ai-17-kg-dv17b9750cvsv-DV17B9750CVSV
-2026-12-04,2026-12-04 18:10:56,DV90BB9440GHSV,Máy sấy bơm nhiệt Samsung Bespoke AI 9 kg DV90BB9440GH/SV,15390000,https://izola.vn/may-say-bom-nhiet-samsung-bespoke-ai-9-kg-dv90bb9440ghsv-DV90BB9440GHSV
-2026-12-04,2026-12-04 18:10:56,DV90T7240BBSV,Máy sấy bơm nhiệt Samsung Inverter 9 Kg DV90T7240BB/SV,17790000,https://izola.vn/may-say-bom-nhiet-samsung-inverter-9-kg-dv90t7240bbsv-DV90T7240BBSV
-2026-12-04,2026-12-04 18:10:56,DV90TA240AXSV,Máy sấy bơm nhiệt Samsung Inverter 9 kg DV90TA240AX/SV,13290000,https://izola.vn/may-say-bom-nhiet-samsung-inverter-9-kg-dv90ta240axsv-DV90TA240AXSV
-2026-12-04,2026-12-04 18:10:56,TDBK110GHVMK,Máy sấy bơm nhiệt Toshiba Inverter 10 Kg TD-BK110GHV(MK),13190000,https://izola.vn/may-say-bom-nhiet-toshiba-inverter-10-kg-td-bk110ghvmk-TDBK110GHVMK
-2026-12-04,2026-12-04 18:10:56,FJT09B3,Máy sấy khô tay Panasonic FJ-T09B3,4290000,https://izola.vn/may-say-kho-tay-panasonic-fj-t09b3-FJT09B3
-2026-12-04,2026-12-04 18:10:56,EDC804P5WB,Máy sấy ngưng tụ Electrolux 8 Kg EDC804P5WB,11790000,https://izola.vn/may-say-ngung-tu-electrolux-8-kg-edc804p5wb-EDC804P5WB
-2026-12-04,2026-12-04 18:10:56,TDK90MEVSK,Máy sấy ngưng tụ Toshiba 8 KG TD-K90MEV(SK),8090000,https://izola.vn/may-say-ngung-tu-toshiba-8-kg-td-k90mevsk-TDK90MEVSK
-2026-12-04,2026-12-04 18:10:56,EDV904H3WC,Máy sấy thông hơi Electrolux 9 kg EDV904H3WC,10990000,https://izola.vn/may-say-thong-hoi-electrolux-9-kg-edv904h3wc-EDV904H3WC
-2026-12-04,2026-12-04 18:10:56,HDV680AW,Máy sấy thông hơi Funiki 8 kg HDV 680AW,7722000,https://izola.vn/may-say-thong-hoi-funiki-8-kg-hdv-680aw-HDV680AW
-2026-12-04,2026-12-04 18:10:56,DV70T5CS,Máy sấy thông hơi Galanz 7 Kg DV-70T5C(S),4390000,https://izola.vn/may-say-thong-hoi-galanz-7-kg-dv-70t5cs-DV70T5CS
-2026-12-04,2026-12-04 18:10:56,DV70T5CW,Máy sấy thông hơi Galanz 7 kg DV-70T5C(W),4290000,https://izola.vn/may-say-thong-hoi-galanz-7-kg-dv-70t5cw-DV70T5CW
-2026-12-04,2026-12-04 18:10:56,DV80T5CW,Máy sấy thông hơi Galanz 8 Kg DV-80T5C(W),4290000,https://izola.vn/may-say-thong-hoi-galanz-8-kg-dv-80t5cw-DV80T5CW
-2026-12-04,2026-12-04 18:10:56,EJJ130ST,Máy vắt cam Sharp 130W EJ-J130-ST,690000,https://izola.vn/may-vat-cam-sharp-130w-ej-j130-st-EJJ130ST
-2026-12-04,2026-12-04 18:10:56,MXGS1WRA,Máy xay cầm tay Panasonic MX-GS1WRA,990000,https://izola.vn/may-xay-cam-tay-panasonic-mx-gs1wra-MXGS1WRA
-2026-12-04,2026-12-04 18:10:56,MXSS1BRA,Máy xay cầm tay Panasonic MX-SS1BRA,1390000,https://izola.vn/may-xay-cam-tay-panasonic-mx-ss1bra-MXSS1BRA
-2026-12-04,2026-12-04 18:10:56,BL83SD66,Máy xay nấu đa năng Tefal BL83SD66,3090000,https://izola.vn/may-xay-nau-da-nang-tefal-bl83sd66-BL83SD66
-2026-12-04,2026-12-04 18:10:56,E7CB186SM,Máy xay sinh tố Electrolux E7CB1-86SM,1590000,https://izola.vn/may-xay-sinh-to-electrolux-e7cb1-86sm-E7CB186SM
-2026-12-04,2026-12-04 18:10:56,E7TB150CW,Máy xay sinh tố Electrolux E7TB1-50CW,1690000,https://izola.vn/may-xay-sinh-to-electrolux-e7tb1-50cw-E7TB150CW
-2026-12-04,2026-12-04 18:10:56,EBR3416,Máy xay sinh tố Electrolux EBR3416,890000,https://izola.vn/may-xay-sinh-to-electrolux-ebr3416-EBR3416
-2026-12-04,2026-12-04 18:10:56,MXEG5311WRA,Máy xay sinh tố Panasonic MX-EG5311WRA,1390000,https://izola.vn/may-xay-sinh-to-panasonic-mx-eg5311wra-MXEG5311WRA
-2026-12-04,2026-12-04 18:10:56,MXEP3101WRA,Máy xay sinh tố Panasonic MX-EP3101WRA,890000,https://izola.vn/may-xay-sinh-to-panasonic-mx-ep3101wra-MXEP3101WRA
-2026-12-04,2026-12-04 18:10:56,MXEP3171KRA,Máy xay sinh tố Panasonic MX-EP3171KRA,1190000,https://izola.vn/may-xay-sinh-to-panasonic-mx-ep3171kra-MXEP3171KRA
-2026-12-04,2026-12-04 18:10:56,MXEP3171WRA,Máy xay sinh tố Panasonic MX-EP3171WRA,1190000,https://izola.vn/may-xay-sinh-to-panasonic-mx-ep3171wra-MXEP3171WRA
-2026-12-04,2026-12-04 18:10:56,MXEP5111WRA,Máy xay sinh tố Panasonic MX-EP5111WRA,1290000,https://izola.vn/may-xay-sinh-to-panasonic-mx-ep5111wra-MXEP5111WRA
-2026-12-04,2026-12-04 18:10:56,MXMG5351WRA,Máy xay sinh tố Panasonic MX-MG5351WRA,1490000,https://izola.vn/may-xay-sinh-to-panasonic-mx-mg5351wra-MXMG5351WRA
-2026-12-04,2026-12-04 18:10:56,MXMG53C1CRA,Máy xay sinh tố Panasonic MX-MG53C1CRA,1690000,https://izola.vn/may-xay-sinh-to-panasonic-mx-mg53c1cra-MXMG53C1CRA
-2026-12-04,2026-12-04 18:10:56,MXMP5151WRA,Máy xay sinh tố Panasonic MX-MP5151WRA,1390000,https://izola.vn/may-xay-sinh-to-panasonic-mx-mp5151wra-MXMP5151WRA
-2026-12-04,2026-12-04 18:10:56,MXXP103WRA,Máy xay sinh tố Panasonic MX-XP103WRA,1090000,https://izola.vn/may-xay-sinh-to-panasonic-mx-xp103wra-MXXP103WRA
-2026-12-04,2026-12-04 18:10:56,BL15FD30,Máy xay sinh tố Tefal BL15FD30,990000,https://izola.vn/may-xay-sinh-to-tefal-bl15fd30-BL15FD30
-2026-12-04,2026-12-04 18:10:56,BL871D31,Máy xay sinh tố Tefal BL871D31,1590000,https://izola.vn/may-xay-sinh-to-tefal-bl871d31-BL871D31
-2026-12-04,2026-12-04 18:10:56,BL477566,Máy xay sinh tố Tefal Blendforce Piano BL477566,990000,https://izola.vn/may-xay-sinh-to-tefal-blendforce-piano-bl477566-BL477566
-2026-12-04,2026-12-04 18:10:56,BL70GS1PV,Máy xay sinh tố Toshiba BL-70GS1PV,1290000,https://izola.vn/may-xay-sinh-to-toshiba-bl-70gs1pv-BL70GS1PV
-2026-12-04,2026-12-04 18:10:56,BL70PR1NV,Máy xay sinh tố Toshiba BL-70PR1NV,990000,https://izola.vn/may-xay-sinh-to-toshiba-bl-70pr1nv-BL70PR1NV
-2026-12-04,2026-12-04 18:10:56,BL70PR2NV,Máy xay sinh tố Toshiba BL-70PR2NV,1290000,https://izola.vn/may-xay-sinh-to-toshiba-bl-70pr2nv-BL70PR2NV
-2026-12-04,2026-12-04 18:10:56,BL70PS1PV,Máy xay sinh tố Toshiba BL-70PS1PV,1590000,https://izola.vn/may-xay-sinh-to-toshiba-bl-70ps1pv-BL70PS1PV
-2026-12-04,2026-12-04 18:10:56,MX60TH,Máy xay sinh tố Toshiba MX-60T(H),690000,https://izola.vn/may-xay-sinh-to-toshiba-mx-60th-MX60TH
-2026-12-04,2026-12-04 18:10:56,MB520138,Máy xay thực phẩm Tefal MB520138,590000,https://izola.vn/may-xay-thuc-pham-tefal-mb520138-MB520138
-2026-12-04,2026-12-04 18:10:56,BL985A31,Máy xay đa năng Tefal BL985A31,4990000,https://izola.vn/may-xay-da-nang-tefal-bl985a31-BL985A31
-2026-12-04,2026-12-04 18:10:56,ZC420E38,Máy Ép Chậm Tefal ZC420E38,2490000,https://izola.vn/may-ep-cham-tefal-zc420e38-ZC420E38
-2026-12-04,2026-12-04 18:10:56,MJCB100WRA,Máy Ép Trái Cây Panasonic MJ-CB100WRA,2390000,https://izola.vn/may-ep-trai-cay-panasonic-mj-cb100wra-MJCB100WRA
-2026-12-04,2026-12-04 18:10:56,MJCB600SRA,Máy Ép Trái Cây Panasonic MJ-CB600SRA,2990000,https://izola.vn/may-ep-trai-cay-panasonic-mj-cb600sra-MJCB600SRA
-2026-12-04,2026-12-04 18:10:56,SHD5503,Máy ép chậm Sunhouse SHD5503,1990000,https://izola.vn/may-ep-cham-sunhouse-shd5503-SHD5503
-2026-12-04,2026-12-04 18:10:56,MJCB800SRA,Máy ép trái cây Panasonic MJ-CB800SRA,3590000,https://izola.vn/may-ep-trai-cay-panasonic-mj-cb800sra-MJCB800SRA
-2026-12-04,2026-12-04 18:10:56,MJCS101WRA,Máy ép trái cây Panasonic MJ-CS101WRA,1490000,https://izola.vn/may-ep-trai-cay-panasonic-mj-cs101wra-MJCS101WRA
-2026-12-04,2026-12-04 18:10:56,MJL500SRA,Máy ép trái cây Panasonic PAVH-MJ-L500SRA,4590000,https://izola.vn/may-ep-trai-cay-panasonic-pavh-mj-l500sra-MJL500SRA
-2026-12-04,2026-12-04 18:10:56,HR1863,Máy ép trái cây Philips HR1863,2790000,https://izola.vn/may-ep-trai-cay-philips-hr1863-HR1863
-2026-12-04,2026-12-04 18:10:56,ZC150838,Máy ép trái cây Tefal ZC150838,1990000,https://izola.vn/may-ep-trai-cay-tefal-zc150838-ZC150838
-2026-12-04,2026-12-04 18:10:56,ZC600138,Máy ép trái cây Tefal ZC600138,3390000,https://izola.vn/may-ep-trai-cay-tefal-zc600138-ZC600138
-2026-12-04,2026-12-04 18:10:56,ZE420D38,Máy ép trái cây Tefal ZE420D38,990000,https://izola.vn/may-ep-trai-cay-tefal-ze420d38-ZE420D38
-2026-12-04,2026-12-04 18:10:56,MKGB3WRA,Máy đánh trứng Panasonic MK-GB3WRA,1190000,https://izola.vn/may-danh-trung-panasonic-mk-gb3wra-MKGB3WRA
-2026-12-04,2026-12-04 18:10:56,MKGH3WRA,Máy đánh trứng Panasonic MK-GH3WRA,890000,https://izola.vn/may-danh-trung-panasonic-mk-gh3wra-MKGH3WRA
-2026-12-04,2026-12-04 18:10:56,AF74CS1SRVNH,Nồi Chiên Không Dầu Toshiba AF-74CS1SRVN(H),2090000,https://izola.vn/noi-chien-khong-dau-toshiba-af-74cs1srvnh-AF74CS1SRVNH
-2026-12-04,2026-12-04 18:10:56,RC18JFMHVN,Nồi Cơm Điện Toshiba RC-18JFM(H)VN,690000,https://izola.vn/noi-com-dien-toshiba-rc-18jfmhvn-RC18JFMHVN
-2026-12-04,2026-12-04 18:10:56,FAF40M,Nồi chiên không dầu Ferroli FAF-4.0M 4 lít,590000,https://izola.vn/noi-chien-khong-dau-ferroli-faf-40m-4-lit-FAF40M
-2026-12-04,2026-12-04 18:10:56,RK604165,Nồi cơm cao tần Tefal 0. 7 lít RK604165,2090000,https://izola.vn/noi-com-cao-tan-tefal-0-7-lit-rk604165-RK604165
-2026-12-04,2026-12-04 18:10:56,RK818A68,Nồi cơm cao tần Tefal 1.8 lít RK818A68,1890000,https://izola.vn/noi-com-cao-tan-tefal-18-lit-rk818a68-RK818A68
-2026-12-04,2026-12-04 18:10:56,SHD8602,Nồi cơm nắp gài Sunhouse 1.8 lít SHD8602,590000,https://izola.vn/noi-com-nap-gai-sunhouse-18-lit-shd8602-SHD8602
-2026-12-04,2026-12-04 18:10:56,CR0671V,Nồi cơm điện Cuckoo 1 lít CR-0671/VWVNCV,990000,https://izola.vn/noi-com-dien-cuckoo-1-lit-cr-0671vwvncv-CR0671V
-2026-12-04,2026-12-04 18:10:56,CR0671YWVNCV,Nồi cơm điện Cuckoo 1 lít CR-0671/YWVNCV,990000,https://izola.vn/noi-com-dien-cuckoo-1-lit-cr-0671ywvncv-CR0671YWVNCV
-2026-12-04,2026-12-04 18:10:56,CR1001VRDWHCRVNCV,Nồi cơm điện Cuckoo 1.8 lít CR-1001V/RDWHCRVNCV,890000,https://izola.vn/noi-com-dien-cuckoo-18-lit-cr-1001vrdwhcrvncv-CR1001VRDWHCRVNCV
-2026-12-04,2026-12-04 18:10:56,CR1081RDWHVN,Nồi cơm điện Cuckoo 1.8 lít CR-1081/RDWHVN,1090000,https://izola.vn/noi-com-dien-cuckoo-18-lit-cr-1081rdwhvn-CR1081RDWHVN
-2026-12-04,2026-12-04 18:10:56,RK361168,"Nồi cơm điện Tefal RK361168 - 1.5L, 700W",790000,https://izola.vn/noi-com-dien-tefal-rk361168-15l-700w-RK361168
-2026-12-04,2026-12-04 18:10:56,RC10JFMHVN,Nồi cơm điện Toshiba RC-10JFM(H)VN,590000,https://izola.vn/noi-com-dien-toshiba-rc-10jfmhvn-RC10JFMHVN
-2026-12-04,2026-12-04 18:10:56,RC18MH1PVF,Nồi cơm điện Toshiba RC-18MH1PV(F),590000,https://izola.vn/noi-com-dien-toshiba-rc-18mh1pvf-RC18MH1PVF
-2026-12-04,2026-12-04 18:10:56,RC18MH2PVF,Nồi cơm điện Toshiba RC-18MH2PV(F),590000,https://izola.vn/noi-com-dien-toshiba-rc-18mh2pvf-RC18MH2PVF
-2026-12-04,2026-12-04 18:10:56,RC18NMFVNWT,Nồi cơm điện Toshiba RC-18NMFVN(WT),2090000,https://izola.vn/noi-com-dien-toshiba-rc-18nmfvnwt-RC18NMFVNWT
-2026-12-04,2026-12-04 18:10:56,RC28MH1PVG,Nồi cơm điện Toshiba RC-28MH1PV(G),790000,https://izola.vn/noi-com-dien-toshiba-rc-28mh1pvg-RC28MH1PVG
-2026-12-04,2026-12-04 18:10:56,DRIH15W,Nồi cơm điện cao tần 1.5 lít Dreamer DR-IH15W,2290000,https://izola.vn/noi-com-dien-cao-tan-15-lit-dreamer-dr-ih15w-DRIH15W
-2026-12-04,2026-12-04 18:10:56,SRHL151KRA,"Nồi cơm điện cao tần Panasonic (IH) giảm đường SR-HL151KRA 1,5 L",4390000,https://izola.vn/noi-com-dien-cao-tan-panasonic-ih-giam-duong-sr-hl151kra-15-l-SRHL151KRA
-2026-12-04,2026-12-04 18:10:56,RK224168,"Nồi cơm điện cơ mini Tefal RK224168 - 0.7L, 300W",690000,https://izola.vn/noi-com-dien-co-mini-tefal-rk224168-07l-300w-RK224168
-2026-12-04,2026-12-04 18:10:56,SRMVQ18FRAX,Nồi cơm điện nắp gài Panasonic 1.8 lít SR-MVQ18FRAX,1190000,https://izola.vn/noi-com-dien-nap-gai-panasonic-18lit-sr-mvq18frax-SRMVQ18FRAX
-2026-12-04,2026-12-04 18:10:56,SRMVN10FRAX,Nồi cơm điện nắp gài Panasonic SR-MVN10FRAX,990000,https://izola.vn/noi-com-dien-nap-gai-panasonic-sr-mvn10frax-SRMVN10FRAX
-2026-12-04,2026-12-04 18:10:56,SRMVN10LRAX,Nồi cơm điện nắp gài Panasonic SR-MVN10LRAX,990000,https://izola.vn/noi-com-dien-nap-gai-panasonic-sr-mvn10lrax-SRMVN10LRAX
-2026-12-04,2026-12-04 18:10:56,SRMVN18FRAX,Nồi cơm điện nắp gài Panasonic SR-MVN18FRAX,1190000,https://izola.vn/noi-com-dien-nap-gai-panasonic-sr-mvn18frax-SRMVN18FRAX
-2026-12-04,2026-12-04 18:10:56,SRMVN18LRAX,Nồi cơm điện nắp gài Panasonic SR-MVN18LRAX,1190000,https://izola.vn/noi-com-dien-nap-gai-panasonic-sr-mvn18lrax-SRMVN18LRAX
-2026-12-04,2026-12-04 18:10:56,RC18D,Nồi cơm điện tử Rapido RC-1.8D,890000,https://izola.vn/noi-com-dien-tu-rapido-rc-18d-RC18D
-2026-12-04,2026-12-04 18:10:56,SHD8802,Nồi cơm điện tử Sunhouse 1 lít SHD8802,1090000,https://izola.vn/noi-com-dien-tu-sunhouse-1-lit-shd8802-SHD8802
-2026-12-04,2026-12-04 18:10:56,RK515168,Nồi cơm điện tử Tefal 0.7 lít RK515168,990000,https://izola.vn/noi-com-dien-tu-tefal-07-lit-rk515168-RK515168
-2026-12-04,2026-12-04 18:10:56,RK776B68,Nồi cơm điện tử Tefal 1.8 lít Delirice Plus RK776B68,1590000,https://izola.vn/noi-com-dien-tu-tefal-18-lit-delirice-plus-rk776b68-RK776B68
-2026-12-04,2026-12-04 18:10:56,RK736B68,Nồi cơm điện tử Tefal 1.8 lít RK736B68,1290000,https://izola.vn/noi-com-dien-tu-tefal-18-lit-rk736b68-RK736B68
-2026-12-04,2026-12-04 18:10:56,RK776968,Nồi cơm điện tử Tefal 1.8 lít RK776968,1590000,https://izola.vn/noi-com-dien-tu-tefal-18-lit-rk776968-RK776968
-2026-12-04,2026-12-04 18:10:56,RK762168,"Nồi cơm điện tử Tefal RK762168 - 1.5L, 1200W",2190000,https://izola.vn/noi-com-dien-tu-tefal-rk762168-15l-1200w-RK762168
-2026-12-04,2026-12-04 18:10:56,RC10DH2PVW,Nồi cơm điện tử Toshiba 1 lít RC-10DH2PV(W),1190000,https://izola.vn/noi-com-dien-tu-toshiba-1-lit-rc-10dh2pvw-RC10DH2PVW
-2026-12-04,2026-12-04 18:10:56,RC18DH2PVW,Nồi cơm điện tử Toshiba 1.8 lít RC-18DH2PV(W),1290000,https://izola.vn/noi-com-dien-tu-toshiba-18-lit-rc-18dh2pvw-RC18DH2PVW
-2026-12-04,2026-12-04 18:10:56,RC18RHCGVN,Nồi cơm điện tử Toshiba 1.8 lít RC-18RH(CG)VN,4590000,https://izola.vn/noi-com-dien-tu-toshiba-18-lit-rc-18rhcgvn-RC18RHCGVN
-2026-12-04,2026-12-04 18:10:56,RC10NMFVNWT,Nồi cơm điện tử Toshiba RC-10NMFVN(WT),2090000,https://izola.vn/noi-com-dien-tu-toshiba-rc-10nmfvnwt-RC10NMFVNWT
-2026-12-04,2026-12-04 18:10:56,RC18DR3PVG,Nồi cơm điện tử Toshiba RC-18DR3PV(G),1890000,https://izola.vn/noi-com-dien-tu-toshiba-rc-18dr3pvg-RC18DR3PVG
-2026-12-04,2026-12-04 18:10:56,RC18NTFVW,Nồi cơm điện tử Toshiba RC-18NTFV(W),2290000,https://izola.vn/noi-com-dien-tu-toshiba-rc-18ntfvw-RC18NTFVW
-2026-12-04,2026-12-04 18:10:56,RC10IP1PV,Nồi cơm điện tử cao tần Toshiba RC-10IP1PV,2990000,https://izola.vn/noi-com-dien-tu-cao-tan-toshiba-rc-10ip1pv-RC10IP1PV
-2026-12-04,2026-12-04 18:10:56,RC10IX1PV,Nồi cơm điện tử cao tần Toshiba RC-10IX1PV,2290000,https://izola.vn/noi-com-dien-tu-cao-tan-toshiba-rc-10ix1pv-RC10IX1PV
-2026-12-04,2026-12-04 18:10:56,RC18IX1PV,Nồi cơm điện tử cao tần Toshiba RC-18IX1PV,2490000,https://izola.vn/noi-com-dien-tu-cao-tan-toshiba-rc-18ix1pv-RC18IX1PV
-2026-12-04,2026-12-04 18:10:56,SRDB071KRA,Nồi cơm điện đa năng Panasonic SR-DB071KRA,2190000,https://izola.vn/noi-com-dien-da-nang-panasonic-sr-db071kra-SRDB071KRA
-2026-12-04,2026-12-04 18:10:56,NFN31AWRA,Nồi nấu chậm Panasonic NF-N31AWRA,1390000,https://izola.vn/noi-nau-cham-panasonic-nf-n31awra-NFN31AWRA
-2026-12-04,2026-12-04 18:10:56,A40BBL,Quạt bàn KDK A40B(BL) xanh,1390000,https://izola.vn/quat-ban-kdk-a40bbl-xanh-A40BBL
-2026-12-04,2026-12-04 18:10:56,F400CB,Quạt bàn Panasonic F-400CB,1090000,https://izola.vn/quat-ban-panasonic-f-400cb-F400CB
-2026-12-04,2026-12-04 18:10:56,FV10EGS2,Quạt hút gắn tường nhà tắm Panasonic FV-10EGS2,690000,https://izola.vn/quat-hut-gan-tuong-nha-tam-panasonic-fv-10egs2-FV10EGS2
-2026-12-04,2026-12-04 18:10:56,N30NHBR,Quạt lửng KDK N30NH(BR) (Đồng),3090000,https://izola.vn/quat-lung-kdk-n30nhbr-dong-N30NHBR
-2026-12-04,2026-12-04 18:10:56,F307KHS,Quạt lửng Panasonic F-307KHS,1990000,https://izola.vn/quat-lung-panasonic-f-307khs-F307KHS
-2026-12-04,2026-12-04 18:10:56,F308NHB,Quạt lửng Panasonic F-308NHB (Xanh),2790000,https://izola.vn/quat-lung-panasonic-f-308nhb-xanh-F308NHB
-2026-12-04,2026-12-04 18:10:56,F308NHP,Quạt lửng remote Panasonic F-308NHP,2790000,https://izola.vn/quat-lung-remote-panasonic-f-308nhp-F308NHP
-2026-12-04,2026-12-04 18:10:56,M40MGY,Quạt treo KDK M40M(GY) (Xám),2190000,https://izola.vn/quat-treo-kdk-m40mgy-xam-M40MGY
-2026-12-04,2026-12-04 18:10:56,F409MB,Quạt treo Panasonic F-409MB,1990000,https://izola.vn/quat-treo-panasonic-f-409mb-F409MB
-2026-12-04,2026-12-04 18:10:56,FWSA20HVN,Quạt treo Toshiba F-WSA20(H)VN,1090000,https://izola.vn/quat-treo-toshiba-f-wsa20hvn-FWSA20HVN
-2026-12-04,2026-12-04 18:10:56,M40MBK,Quạt treo tường KDK M40M(BK) (Đen),2190000,https://izola.vn/quat-treo-tuong-kdk-m40mbk-den-M40MBK
-2026-12-04,2026-12-04 18:10:56,F409MG,Quạt treo tường Panasonic F-409MG,1990000,https://izola.vn/quat-treo-tuong-panasonic-f-409mg-F409MG
-2026-12-04,2026-12-04 18:10:56,F409UB,Quạt treo tường Panasonic F-409UB,1690000,https://izola.vn/quat-treo-tuong-panasonic-f-409ub-F409UB
-2026-12-04,2026-12-04 18:10:56,F409UGO,Quạt treo tường Panasonic F-409UGO,1690000,https://izola.vn/quat-treo-tuong-panasonic-f-409ugo-F409UGO
-2026-12-04,2026-12-04 18:10:56,F50YUZ,Quạt treo tường Panasonic F-50YUZ,3090000,https://izola.vn/quat-treo-tuong-panasonic-f-50yuz-F50YUZ
-2026-12-04,2026-12-04 18:10:56,F60MZ2,Quạt trần 3 cánh Panasonic F-60MZ2 (18 inch),1190000,https://izola.vn/quat-tran-3-canh-panasonic-f-60mz2-18-inch-F60MZ2
-2026-12-04,2026-12-04 18:10:56,F409QB,Quạt trần Panasonic F-409QB,2290000,https://izola.vn/quat-tran-panasonic-f-409qb-F409QB
-2026-12-04,2026-12-04 18:10:56,F48CZL,Quạt trần Panasonic F-48CZL,3390000,https://izola.vn/quat-tran-panasonic-f-48czl-F48CZL
-2026-12-04,2026-12-04 18:10:56,F56MPGS,Quạt trần Panasonic F-56MPG-S,2290000,https://izola.vn/quat-tran-panasonic-f-56mpg-s-F56MPGS
-2026-12-04,2026-12-04 18:10:56,F56MZGS,Quạt trần Panasonic F-56MZG-S (16 inch),2290000,https://izola.vn/quat-tran-panasonic-f-56mzg-s-16-inch-F56MZGS
-2026-12-04,2026-12-04 18:10:56,F60MZ2L,Quạt trần Panasonic F-60MZ2-L(22 inch),1190000,https://izola.vn/quat-tran-panasonic-f-60mz2-l22-inch-F60MZ2L
-2026-12-04,2026-12-04 18:10:56,F60MZ2MS,Quạt trần Panasonic F-60MZ2-MS 9 inch,1190000,https://izola.vn/quat-tran-panasonic-f-60mz2-ms-9-inch-F60MZ2MS
-2026-12-04,2026-12-04 18:10:56,F60MZ2S,Quạt trần Panasonic F-60MZ2-S (12 inch),1190000,https://izola.vn/quat-tran-panasonic-f-60mz2-s-12-inch-F60MZ2S
-2026-12-04,2026-12-04 18:10:56,DM101,Quạt điều hoà Daikiosan DM101,2290000,https://izola.vn/quat-dieu-hoa-daikiosan-dm101-DM101
-2026-12-04,2026-12-04 18:10:56,SHD7727,Quạt điều hòa Sunhouse SHD7727,3390000,https://izola.vn/quat-dieu-hoa-sunhouse-shd7727-SHD7727
-2026-12-04,2026-12-04 18:10:56,M40KGY,Quạt đứng KDK M40K(GY) (Xám),3090000,https://izola.vn/quat-dung-kdk-m40kgy-xam-M40KGY
-2026-12-04,2026-12-04 18:10:56,N30NHGD,Quạt đứng KDK N30NH (GD) (Vàng),3390000,https://izola.vn/quat-dung-kdk-n30nh-gd-vang-N30NHGD
-2026-12-04,2026-12-04 18:10:56,P41U,Quạt đứng KDK P41U,1790000,https://izola.vn/quat-dung-kdk-p41u-P41U
-2026-12-04,2026-12-04 18:10:56,LV16RBCYGY,Quạt đứng Mitsubishi LV16-RB CY-GY Xám Đậm,2190000,https://izola.vn/quat-dung-mitsubishi-lv16-rb-cy-gy-xam-dam-LV16RBCYGY
-2026-12-04,2026-12-04 18:10:56,LV16RBSFGY,Quạt đứng Mitsubishi LV16-RB SF-GY Xám Nhạt,2090000,https://izola.vn/quat-dung-mitsubishi-lv16-rb-sf-gy-xam-nhat-LV16RBSFGY
-2026-12-04,2026-12-04 18:10:56,F407WGO,Quạt đứng Panasonic F-407WGO,2290000,https://izola.vn/quat-dung-panasonic-f-407wgo-F407WGO
-2026-12-04,2026-12-04 18:10:56,F409KMR,Quạt đứng Panasonic F-409KMR,2790000,https://izola.vn/quat-dung-panasonic-f-409kmr-F409KMR
-2026-12-04,2026-12-04 18:10:56,F409KB,Quạt đứng Panasonic F409KB,2790000,https://izola.vn/quat-dung-panasonic-f409kb-F409KB
-2026-12-04,2026-12-04 18:10:56,F409KBE,Quạt đứng Panasonic F409KBE,2790000,https://izola.vn/quat-dung-panasonic-f409kbe-F409KBE
-2026-12-04,2026-12-04 18:10:56,FLSA10HVN,Quạt đứng Toshiba F-LSA10(H)VN,990000,https://izola.vn/quat-dung-toshiba-f-lsa10hvn-FLSA10HVN
-2026-12-04,2026-12-04 18:10:56,FLSA10KVN,Quạt đứng Toshiba F-LSA10(K)VN,990000,https://izola.vn/quat-dung-toshiba-f-lsa10kvn-FLSA10KVN
-2026-12-04,2026-12-04 18:10:56,FLSA20HVN,Quạt đứng Toshiba F-LSA20(H)VN,1190000,https://izola.vn/quat-dung-toshiba-f-lsa20hvn-FLSA20HVN
-2026-12-04,2026-12-04 18:10:56,FLSA20WVN,Quạt đứng Toshiba F-LSA20(W)VN,1190000,https://izola.vn/quat-dung-toshiba-f-lsa20wvn-FLSA20WVN
-2026-12-04,2026-12-04 18:10:56,FLSD10HVN,Quạt đứng Toshiba F-LSD10(H)VN,1690000,https://izola.vn/quat-dung-toshiba-f-lsd10hvn-FLSD10HVN
-2026-12-04,2026-12-04 18:10:56,FLSD10WVN,Quạt đứng Toshiba F-LSD10(W)VN,1690000,https://izola.vn/quat-dung-toshiba-f-lsd10wvn-FLSD10WVN
-2026-12-04,2026-12-04 18:10:56,FLSD30WVN,Quạt đứng Toshiba F-LSD30(W)VN,2190000,https://izola.vn/quat-dung-toshiba-f-lsd30wvn-FLSD30WVN
-2026-12-04,2026-12-04 18:10:56,FASB50VNW,Quạt đứng lốc xoáy Toshiba F-ASB50VN(W),1190000,https://izola.vn/quat-dung-loc-xoay-toshiba-f-asb50vnw-FASB50VNW
-2026-12-04,2026-12-04 18:10:56,VR7MD96514GSV,Robot hút bụi lau nhà Samsung VR7MD96514G/SV,22190000,https://izola.vn/robot-hut-bui-lau-nha-samsung-vr7md96514gsv-VR7MD96514GSV
-2026-12-04,2026-12-04 18:10:56,E32HAC110,Smart Tivi Casper HD 32 Inch E32HAC110,3050000,https://izola.vn/smart-tivi-casper-hd-32-inch-e32hac110-E32HAC110
-2026-12-04,2026-12-04 18:10:56,43UA7350PSB,Smart Tivi LG AI 4K 43 Inch 43UA7350PSB,6300000,https://izola.vn/smart-tivi-lg-ai-4k-43-inch-43ua7350psb-43UA7350PSB
-2026-12-04,2026-12-04 18:10:56,55UA7350PSB,Smart Tivi LG AI 4K 55 Inch 55UA7350PSB,9000000,https://izola.vn/smart-tivi-lg-ai-4k-55-inch-55ua7350psb-55UA7350PSB
-2026-12-04,2026-12-04 18:10:56,43DU7000,Smart Tivi Samsung 4K 43 inch 43DU7000,5250000,https://izola.vn/smart-tivi-samsung-4k-43-inch-43du7000-43DU7000
-2026-12-04,2026-12-04 18:10:56,43FGK610,Smart tivi Casper Full HD 43 Inch 43FGK610,4750000,https://izola.vn/smart-tivi-casper-full-hd-43-inch-43fgk610-43FGK610
-2026-12-04,2026-12-04 18:10:56,65Q60DA,Smart tivi QLED Samsung 4K 65 Inch 65Q60DA,11300000,https://izola.vn/smart-tivi-qled-samsung-4k-65-inch-65q60da-65Q60DA
-2026-12-04,2026-12-04 18:10:56,65DU7700,Smart tivi Samsung 4K 65 Inch 65DU7700,10690000,https://izola.vn/smart-tivi-samsung-4k-65-inch-65du7700-65DU7700
-2026-12-04,2026-12-04 18:10:56,65DU8000,Smart tivi Samsung 4K 65 Inch 65DU8000,10600000,https://izola.vn/smart-tivi-samsung-4k-65-inch-65du8000-65DU8000
-2026-12-04,2026-12-04 18:10:56,85DU8000,Smart tivi Samsung 4K 85 Inch 85DU8000,23500000,https://izola.vn/smart-tivi-samsung-4k-85-inch-85du8000-85DU8000
-2026-12-04,2026-12-04 18:10:56,VH1009HP3,Tủ mát Sanaky Inverter 900L VH-1009HP3,23790000,https://izola.vn/tu-mat-sanaky-inverter-900l-vh-1009hp3-VH1009HP3
-2026-12-04,2026-12-04 18:10:56,VH3089K,Tủ Mát Sanaky 300 lít VH-3089K,9290000,https://izola.vn/tu-mat-sanaky-300-lit-vh-3089k-VH3089K
-2026-12-04,2026-12-04 18:10:56,VH3589K3,Tủ Mát Sanaky Inverter 350 lít VH-3589K3,10690000,https://izola.vn/tu-mat-sanaky-inverter-350-lit-vh-3589k3-VH3589K3
-2026-12-04,2026-12-04 18:10:56,VH1209HP,Tủ Mát Sanaky VH-1209HP,24490000,https://izola.vn/tu-mat-sanaky-vh-1209hp-VH1209HP
-2026-12-04,2026-12-04 18:10:56,VH2589K,Tủ Mát Sanaky VH-2589K,8890000,https://izola.vn/tu-mat-sanaky-vh-2589k-VH2589K
-2026-12-04,2026-12-04 18:10:56,SC5GMR80H,Tủ giặt hấp sấy LG Styler SC5GMR80H,74990000,https://izola.vn/tu-giat-hap-say-lg-styler-sc5gmr80h-SC5GMR80H
-2026-12-04,2026-12-04 18:10:56,LSI63BLMA,Tủ lạnh LG Inverter 641 lít Side By Side LSI63BLMA,35982000,https://izola.vn/tu-lanh-lg-inverter-641-lit-side-by-side-lsi63blma-LSI63BLMA
-2026-12-04,2026-12-04 18:10:56,GRRS775WIPMV06MG,Tủ lạnh Toshiba Inverter 596 lít GR-RS775WI-PMV(06)-MG,13390000,https://izola.vn/tu-lanh-toshiba-inverter-596-lit-gr-rs775wi-pmv06-mg-GRRS775WIPMV06MG
-2026-12-04,2026-12-04 18:10:56,LC555H,Tủ mát Alaska 300 lít LC-555H,8890000,https://izola.vn/tu-mat-alaska-300-lit-lc-555h-LC555H
-2026-12-04,2026-12-04 18:10:56,LC50B,Tủ mát Alaska 50 lít LC-50B Đen,5990000,https://izola.vn/tu-mat-alaska-50-lit-lc-50b-den-LC50B
-2026-12-04,2026-12-04 18:10:56,KG298AT,Tủ mát Kangaroo 238 lít KG298AT,8300000,https://izola.vn/tu-mat-kangaroo-238-lit-kg298at-KG298AT
-2026-12-04,2026-12-04 18:10:56,KG359AT,Tủ mát Kangaroo 288 lít KG359AT,9400000,https://izola.vn/tu-mat-kangaroo-288-lit-kg359at-KG359AT
-2026-12-04,2026-12-04 18:10:56,VH168KL,Tủ mát Sanaky 160 lít VH-168KL,6590000,https://izola.vn/tu-mat-sanaky-160-lit-vh-168kl-VH168KL
-2026-12-04,2026-12-04 18:10:56,VH218K3L,Tủ mát Sanaky 170 lít VH-218K3L,7990000,https://izola.vn/tu-mat-sanaky-170-lit-vh-218k3l-VH218K3L
-2026-12-04,2026-12-04 18:10:56,VH218KL,Tủ mát Sanaky 170 lít VH-218KL,7390000,https://izola.vn/tu-mat-sanaky-170-lit-vh-218kl-VH218KL
-2026-12-04,2026-12-04 18:10:56,VH258KL,Tủ mát Sanaky 200 lít VH-258KL,7590000,https://izola.vn/tu-mat-sanaky-200-lit-vh-258kl-VH258KL
-2026-12-04,2026-12-04 18:10:56,VH308KL,Tủ mát Sanaky 240 lít VH-308KL,8590000,https://izola.vn/tu-mat-sanaky-240-lit-vh-308kl-VH308KL
-2026-12-04,2026-12-04 18:10:56,VH258K3L,Tủ mát Sanaky 250 lít VH-258K3L,8490000,https://izola.vn/tu-mat-sanaky-250-lit-vh-258k3l-VH258K3L
-2026-12-04,2026-12-04 18:10:56,VH4089K,Tủ mát Sanaky 400 lít VH-4089K,10990000,https://izola.vn/tu-mat-sanaky-400-lit-vh-4089k-VH4089K
-2026-12-04,2026-12-04 18:10:56,VH1009HP,Tủ mát Sanaky 900L VH-1009HP,21790000,https://izola.vn/tu-mat-sanaky-vh-1009hp-dung-tich-1000-lit-VH1009HP
-2026-12-04,2026-12-04 18:10:56,VH308K3L,Tủ mát Sanaky Inverter 300 lít VH-308K3L,8990000,https://izola.vn/tu-mat-sanaky-inverter-300-lit-vh-308k3l-VH308K3L
-2026-12-04,2026-12-04 18:10:56,KGFZ435IG1,Tủ Đông Kangaroo Inverter 375 Lít KGFZ435IG1,10300000,https://izola.vn/tu-dong-kangaroo-inverter-375-lit-kgfz435ig1-KGFZ435IG1
-2026-12-04,2026-12-04 18:10:56,VH899K3A,Tủ Đông Mặt Kính Sanaky VH-899K3A,17390000,https://izola.vn/tu-dong-mat-kinh-sanaky-vh-899k3a-VH899K3A
-2026-12-04,2026-12-04 18:10:56,VH230VD,Tủ Đông Sanaky VH-230VD,7790000,https://izola.vn/tu-dong-sanaky-vh-230vd-VH230VD
-2026-12-04,2026-12-04 18:10:56,KGFZ200NG1,Tủ đông Kangaroo 140 lít KGFZ200NG1,6250000,https://izola.vn/tu-dong-kangaroo-140-lit-kgfz200ng1-KGFZ200NG1
-2026-12-04,2026-12-04 18:10:56,KGFZ312NK2,Tủ đông Kangaroo 252 lít KGFZ312NK2,7600000,https://izola.vn/tu-dong-kangaroo-252-lit-kgfz312nk2-KGFZ312NK2
-2026-12-04,2026-12-04 18:10:56,KG415G2D,Tủ đông Kangaroo 415 lít KG415G2D,10900000,https://izola.vn/tu-dong-kangaroo-415-lit-kg415g2d-KG415G2D
-2026-12-04,2026-12-04 18:10:56,KGFZ560NG1,Tủ đông Kangaroo 500 lít KGFZ560NG1,11700000,https://izola.vn/tu-dong-kangaroo-500-lit-kgfz560ng1-KGFZ560NG1
-2026-12-04,2026-12-04 18:10:56,KGFZ150NG1,Tủ đông Kangaroo 90 lít KGFZ150NG1,5100000,https://izola.vn/tu-dong-kangaroo-90-lit-kgfz150ng1-KGFZ150NG1
-2026-12-04,2026-12-04 18:10:56,VH255HY2,Tủ đông SANAKY 208 Lít VH-255HY2,5090000,https://izola.vn/tu-dong-sanaky-208-lit-vh-255hy2-VH255HY2
-2026-12-04,2026-12-04 18:10:56,VH1599HY,Tủ đông Sanaky 100 lít VH-1599HY,4490000,https://izola.vn/tu-dong-sanaky-100-lit-vh-1599hy-VH1599HY
-2026-12-04,2026-12-04 18:10:56,VH1599HYK,Tủ đông Sanaky 100 lít VH-1599HYK,4590000,https://izola.vn/tu-dong-sanaky-100-lit-vh-1599hyk-VH1599HYK
-2026-12-04,2026-12-04 18:10:56,VH1599HYKD,Tủ đông Sanaky 100 lít VH-1599HYKD,4590000,https://izola.vn/tu-dong-sanaky-100-lit-vh-1599hykd-VH1599HYKD
-2026-12-04,2026-12-04 18:10:56,VH150HY2,Tủ đông Sanaky 150 lít VH-150HY2,4290000,https://izola.vn/tu-dong-sanaky-150-lit-vh-150hy2-VH150HY2
-2026-12-04,2026-12-04 18:10:56,VH255W2,Tủ đông Sanaky 195 lít VH-255W2,5790000,https://izola.vn/tu-dong-sanaky-195-lit-vh-255w2-VH255W2
-2026-12-04,2026-12-04 18:10:56,VH255A2,Tủ đông Sanaky 208 lít VH-255A2,5390000,https://izola.vn/tu-dong-sanaky-208-lit-vh-255a2-VH255A2
-2026-12-04,2026-12-04 18:10:56,VH2299HY2,Tủ đông Sanaky 220 lít VH-2299HY2,4990000,https://izola.vn/tu-dong-sanaky-220-lit-vh-2299hy2-VH2299HY2
-2026-12-04,2026-12-04 18:10:56,VH2299W1,Tủ đông Sanaky 220 lít VH-2299W1,5890000,https://izola.vn/tu-dong-sanaky-220-lit-vh-2299w1-VH2299W1
-2026-12-04,2026-12-04 18:10:56,VH1799HY3,Tủ đông Sanaky VH-1799HY3,32890000,https://izola.vn/tu-dong-sanaky-vh-1799hy3-VH1799HY3
-2026-12-04,2026-12-04 18:10:56,VH230VD3,Tủ đông Sanaky VH-230VD3,8190000,https://izola.vn/tu-dong-sanaky-vh-230vd3-VH230VD3
-2026-12-04,2026-12-04 18:10:56,VH2399HY3,Tủ đông Sanaky VH-2399HY3,39290000,https://izola.vn/tu-dong-sanaky-vh-2399hy3-VH2399HY3
-2026-12-04,2026-12-04 18:10:56,VH3699A4K,Tủ đông Sanaky VH-3699A4K,7390000,https://izola.vn/tu-dong-sanaky-vh-3699a4k-VH3699A4K
-2026-12-04,2026-12-04 18:10:56,VH4099W2KD,Tủ đông Sanaky VH-4099W2KD,7090000,https://izola.vn/tu-dong-sanaky-vh-4099w2kd-VH4099W2KD
-2026-12-04,2026-12-04 18:10:56,IF11,Tủ đông đứng Alaska 100 lít IF-11,5190000,https://izola.vn/tu-dong-dung-alaska-100-lit-if-11-IF11
-2026-12-04,2026-12-04 18:10:56,IF215,Tủ đông đứng Alaska 210 lít IF-215,7090000,https://izola.vn/tu-dong-dung-alaska-210-lit-if-215-IF215
-2026-12-04,2026-12-04 18:10:56,IF250,Tủ đông đứng Alaska 250 lít IF-250,9790000,https://izola.vn/tu-dong-dung-alaska-250-lit-if-250-IF250
-2026-12-04,2026-12-04 18:10:56,IF290N,Tủ đông đứng Alaska 290 lít IF-290N,11790000,https://izola.vn/tu-dong-dung-alaska-290-lit-if-290n-IF290N
-2026-12-04,2026-12-04 18:10:56,IF390N,Tủ đông đứng Alaska 390 lít IF-390N,11890000,https://izola.vn/tu-dong-dung-alaska-390-lit-if-390n-IF390N
-2026-12-04,2026-12-04 18:10:56,VH180VD,Tủ đông đứng Sanaky VH-180VD,6590000,https://izola.vn/tu-dong-dung-sanaky-vh-180vd-VH180VD
-2026-12-04,2026-12-04 18:10:56,KT17SH2NV,Ấm siêu tốc Toshiba KT-17SH2NV,590000,https://izola.vn/am-sieu-toc-toshiba-kt-17sh2nv-KT17SH2NV
+2026-12-04,2026-12-04 18:26:53,SIM4118C,Bàn ủi hơi nước BEKO SIM4118C,390000,https://izola.vn/ban-ui-hoi-nuoc-beko-sim4118c-SIM4118C
+2026-12-04,2026-12-04 18:26:53,IC20R2SV,Bếp điện từ Toshiba IC-20R2SV,1190000,https://izola.vn/bep-dien-tu-toshiba-ic-20r2sv-IC20R2SV
+2026-12-04,2026-12-04 18:26:53,RWFW1664TVW1,Cây nước nóng lạnh Toshiba RWF-W1664TV(W1),2990000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1664tvw1-RWFW1664TVW1
+2026-12-04,2026-12-04 18:26:53,RWFW1917TVK,Cây nước nóng lạnh Toshiba RWF-W1917TV(K),2490000,https://izola.vn/cay-nuoc-nong-lanh-toshiba-rwf-w1917tvk-RWFW1917TVK
+2026-12-04,2026-12-04 18:26:53,43Z85,Google Tivi Coocaa Full HD 43 Inch 43Z85,4650000,https://izola.vn/google-tivi-coocaa-full-hd-43-inch-43z85-43Z85
+2026-12-04,2026-12-04 18:26:53,L65MBAPSEA,Google Tivi QLED Xiaomi A Pro 4K 65 inch L65MB-APSEA,11200000,https://izola.vn/google-tivi-qled-xiaomi-a-pro-4k-65-inch-l65mb-apsea-L65MBAPSEA
+2026-12-04,2026-12-04 18:26:53,55S20M2,Google Tivi Sony 4K 55 inch K-55S20M2,12900000,https://izola.vn/google-tivi-sony-4k-55-inch-k-55s20m2-55S20M2
+2026-12-04,2026-12-04 18:26:53,65P6K,Google Tivi TCL 4K 65 inch 65P6K,9500000,https://izola.vn/google-tivi-tcl-4k-65-inch-65p6k-65P6K
+2026-12-04,2026-12-04 18:26:53,75XR90,Google tivi Mini LED Sony 4K 75 inch K-75XR90,63000000,https://izola.vn/google-tivi-mini-led-sony-4k-75-inch-k-75xr90-75XR90
+2026-12-04,2026-12-04 18:26:53,50S30,Google tivi Sony 4K 50 inch K-50S30,13150000,https://izola.vn/google-tivi-sony-4k-50-inch-k-50s30-50S30
+2026-12-04,2026-12-04 18:26:53,55S30,Google tivi Sony 4K 55 inch K-55S30,14100000,https://izola.vn/google-tivi-sony-4k-55-inch-k-55s30-55S30
+2026-12-04,2026-12-04 18:26:53,65S30,Google tivi Sony 4K 65 inch K-65S30,18100000,https://izola.vn/google-tivi-sony-4k-65-inch-k-65s30-65S30
+2026-12-04,2026-12-04 18:26:53,75S30,Google tivi Sony 4K 75 inch K-75S30,26900000,https://izola.vn/google-tivi-sony-4k-75-inch-k-75s30-75S30
+2026-12-04,2026-12-04 18:26:53,55P638,Google tivi TCL LED 4K 55 inch 55P638,7250000,https://izola.vn/smart-tivi-tcl-4k-55p638-55-inch-google-tv-55P638
+2026-12-04,2026-12-04 18:26:53,HWLS60DXV,Loa Samsung Khung Tranh Music Frame HW-LS60D/XV 120W,2700000,https://izola.vn/loa-samsung-khung-tranh-music-frame-hw-ls60dxv-120w-HWLS60DXV
+2026-12-04,2026-12-04 18:26:53,HWS700DXV,Loa Thanh Samsung HW-S700D/XV 250W,3000000,https://izola.vn/loa-thanh-samsung-hw-s700dxv-250w-HWS700DXV
+2026-12-04,2026-12-04 18:26:53,TS12G380N,Loa kéo Dalton TS-12G380N,4350000,https://izola.vn/loa-keo-dalton-ts-12g380n-TS12G380N
+2026-12-04,2026-12-04 18:26:53,HWT420XV,Loa thanh Samsung HW-T420/XV 150W,900000,https://izola.vn/loa-thanh-samsung-hw-t420xv-150w-HWT420XV
+2026-12-04,2026-12-04 18:26:53,TL2SAC25GZCGR,Lò Chiên Không Dầu Toshiba TL2-SAC25GZC(GR) 25 Lít,3790000,https://izola.vn/lo-chien-khong-dau-toshiba-tl2-sac25gzcgr-25-lit-TL2SAC25GZCGR
+2026-12-04,2026-12-04 18:26:53,MS3STQ20SEBK,Lò nướng có hấp Toshiba MS3-STQ20SE(BK) 20 lít,6090000,https://izola.vn/lo-nuong-co-hap-toshiba-ms3-stq20sebk-20-lit-MS3STQ20SEBK
+2026-12-04,2026-12-04 18:26:53,MG23K3515ASSV,Lò vi sóng có nướng Samsung MG23K3515AS/SV 23 Lít,2390000,https://izola.vn/lo-vi-song-co-nuong-samsung-mg23k3515assv-23-lit-MG23K3515ASSV
+2026-12-04,2026-12-04 18:26:53,HWMF885ADG,Máy giặt Funiki Inverter 8.5 kg HWM-F885ADG,9702000,https://izola.vn/may-giat-funiki-inverter-85-kg-hwm-f885adg-HWMF885ADG
+2026-12-04,2026-12-04 18:26:53,DWT09V31BASE,Máy Giặt Dreame Giặt 9 kg DWT09V31BASE,4150000,https://izola.vn/may-giat-dreame-giat-9-kg-dwt09v31base-DWT09V31BASE
+2026-12-04,2026-12-04 18:26:53,FB1209S6W,Máy Giặt LG Inverter 9 Kg FB1209S6W,6200000,https://izola.vn/may-giat-lg-inverter-9-kg-fb1209s6w-FB1209S6W
+2026-12-04,2026-12-04 18:26:53,AW10BP4959U1KB,Máy giặt Aqua Inverter 10 kg AW10-BP4959U1K(B),5500000,https://izola.vn/may-giat-aqua-inverter-10-kg-aw10-bp4959u1kb-AW10BP4959U1KB
+2026-12-04,2026-12-04 18:26:53,AQDDDW1100JBK,Máy giặt Aqua Inverter 11 Kg AQD-DDW1100J.BK,11290000,https://izola.vn/may-giat-aqua-inverter-11-kg-aqd-ddw1100jbk-AQDDDW1100JBK
+2026-12-04,2026-12-04 18:26:53,AW12B4959U1KB,Máy giặt Aqua Inverter 12 kg AW12-B4959U1K(B),9890000,https://izola.vn/may-giat-aqua-inverter-12-kg-aw12-b4959u1kb-AW12B4959U1KB
+2026-12-04,2026-12-04 18:26:53,AW12B4959U1KW,Máy giặt Aqua Inverter 12 kg AW12-B4959U1K(W),9590000,https://izola.vn/may-giat-aqua-inverter-12-kg-aw12-b4959u1kw-AW12B4959U1KW
+2026-12-04,2026-12-04 18:26:53,AW12BP4959U1KW,Máy giặt Aqua Inverter 12 kg AW12-BP4959U1K(W),8190000,https://izola.vn/may-giat-aqua-inverter-12-kg-aw12-bp4959u1kw-AW12BP4959U1KW
+2026-12-04,2026-12-04 18:26:53,AW13BP4959KS8,Máy giặt Aqua Inverter 13 kg AW13-BP4959K(S8),9590000,https://izola.vn/may-giat-aqua-inverter-13-kg-aw13-bp4959ks8-AW13BP4959KS8
+2026-12-04,2026-12-04 18:26:53,AQDDH1500GPP,Máy giặt Aqua Inverter 15 kg AQD-DH1500G.PP,24890000,https://izola.vn/may-giat-aqua-inverter-15-kg-aqd-dh1500gpp-AQDDH1500GPP
+2026-12-04,2026-12-04 18:26:53,AQDA952JBK,Máy giặt Aqua Inverter 9.5 kg AQD-A952J.BK,6390000,https://izola.vn/may-giat-aqua-inverter-95-kg-aqd-a952jbk-AQDA952JBK
+2026-12-04,2026-12-04 18:26:53,EWF1141R9SB,Máy giặt Electrolux UltimateCare 900 Inverter 11 kg EWF1141R9SB,15690000,https://izola.vn/may-giat-electrolux-inverter-11-kg-ewf1141r9sb-EWF1141R9SB
+2026-12-04,2026-12-04 18:26:53,WF90N1Y,Máy giặt Hisense Inverter 9 kg WF90N1Y,5100000,https://izola.vn/may-giat-hisense-inverter-9-kg-wf90n1y-WF90N1Y
+2026-12-04,2026-12-04 18:26:53,T2109NT1G,Máy giặt LG 9 Kg T2109NT1G,4000000,https://izola.vn/may-giat-lg-9-kg-t2109nt1g-T2109NT1G
+2026-12-04,2026-12-04 18:26:53,FV1410S4M1,Máy giặt LG AI DD Inverter 10 kg FV1410S4M1,14490000,https://izola.vn/may-giat-lg-ai-dd-inverter-10-kg-fv1410s4m1-FV1410S4M1
+2026-12-04,2026-12-04 18:26:53,FV1410S4W1,Máy giặt LG AI DD Inverter 10 kg FV1410S4W1,14270000,https://izola.vn/may-giat-lg-ai-dd-inverter-10-kg-fv1410s4w1-FV1410S4W1
+2026-12-04,2026-12-04 18:26:53,FV1412S3B,Máy giặt LG AI DD Inverter 12 kg FV1412S3B,9990000,https://izola.vn/may-giat-lg-ai-dd-inverter-12-kg-fv1412s3b-FV1412S3B
+2026-12-04,2026-12-04 18:26:53,FV1412S3BA,Máy giặt LG AI DD Inverter 12 kg FV1412S3BA,11990000,https://izola.vn/may-giat-lg-ai-dd-inverter-12-kg-fv1412s3ba-FV1412S3BA
+2026-12-04,2026-12-04 18:26:53,TV2519DV7B,Máy giặt LG AI DD Inverter 19 kg TV2519DV7B,11690000,https://izola.vn/may-giat-lg-ai-dd-inverter-19-kg-tv2519dv7b-TV2519DV7B
+2026-12-04,2026-12-04 18:26:53,TV2519SV7J,Máy giặt LG AI DD Inverter 19 kg TV2519SV7J,10890000,https://izola.vn/may-giat-lg-ai-dd-inverter-19-kg-tv2519sv7j-TV2519SV7J
+2026-12-04,2026-12-04 18:26:53,TV2725SV9J,Máy giặt LG AI DD Inverter 25 kg TV2725SV9J,15590000,https://izola.vn/may-giat-lg-ai-dd-inverter-25-kg-tv2725sv9j-TV2725SV9J
+2026-12-04,2026-12-04 18:26:53,FV1409S4M,Máy giặt LG AI DD Inverter 9 kg FV1409S4M,7250000,https://izola.vn/may-giat-lg-ai-dd-inverter-9-kg-fv1409s4m-FV1409S4M
+2026-12-04,2026-12-04 18:26:53,T2512VBTB,Máy giặt LG Inverter 12 Kg T2512VBTB,6990000,https://izola.vn/may-giat-lg-inverter-12-kg-t2512vbtb-T2512VBTB
+2026-12-04,2026-12-04 18:26:53,T2514VBTB,Máy giặt LG Inverter 14 Kg T2514VBTB,7190000,https://izola.vn/may-giat-lg-inverter-14-kg-t2514vbtb-T2514VBTB
+2026-12-04,2026-12-04 18:26:53,FV1414S3P,Máy giặt LG Inverter 14 kg FV1414S3P,12890000,https://izola.vn/may-giat-lg-inverter-14-kg-fv1414s3p-FV1414S3P
+2026-12-04,2026-12-04 18:26:53,FB1209S6M,Máy giặt LG Inverter 9 kg FB1209S6M,6200000,https://izola.vn/may-giat-lg-inverter-9-kg-fb1209s6m-FB1209S6M
+2026-12-04,2026-12-04 18:26:53,FB1209S6W1,Máy giặt LG Inverter 9 kg FB1209S6W1,6050000,https://izola.vn/may-giat-lg-inverter-9-kg-fb1209s6w1-FB1209S6W1
+2026-12-04,2026-12-04 18:26:53,FM1209N6W,Máy giặt LG Inverter 9 kg FM1209N6W,6090000,https://izola.vn/may-giat-lg-inverter-9-kg-fm1209n6w-FM1209N6W
+2026-12-04,2026-12-04 18:26:53,NAFD10VR1BV,Máy giặt Panasonic Inverter 10.5 Kg NA-FD10VR1BV,10490000,https://izola.vn/may-giat-panasonic-inverter-105-kg-na-fd10vr1bv-NAFD10VR1BV
+2026-12-04,2026-12-04 18:26:53,NAFD10AR1BV,Máy giặt Panasonic Inverter 10.5 kg NA-FD10AR1BV,9390000,https://izola.vn/may-giat-panasonic-inverter-105-kg-na-fd10ar1bv-NAFD10AR1BV
+2026-12-04,2026-12-04 18:26:53,NAFD11AR1BV,Máy giặt Panasonic Inverter 11.5 kg NA-FD11AR1BV,10490000,https://izola.vn/may-giat-panasonic-inverter-115-kg-na-fd11ar1bv-NAFD11AR1BV
+2026-12-04,2026-12-04 18:26:53,TWT25BU115MWVMG,Máy giặt Toshiba Inverter 10.5 kg TW-T25BU115MWV(MG),8150000,https://izola.vn/may-giat-toshiba-inverter-105-kg-tw-t25bu115mwvmg-TWT25BU115MWVMG
+2026-12-04,2026-12-04 18:26:53,AWDUK1300KVMK,Máy giặt Toshiba Inverter 12 kg AW-DUK1300KV(MK),12000000,https://izola.vn/may-giat-toshiba-inverter-12-kg-aw-duk1300kvmk-AWDUK1300KVMK
+2026-12-04,2026-12-04 18:26:53,TWT21BU130UWVMG,Máy giặt Toshiba Inverter 12 kg TW-T21BU130UWV(MG),7250000,https://izola.vn/may-giat-toshiba-inverter-12-kg-tw-t21bu130uwvmg-TWT21BU130UWVMG
+2026-12-04,2026-12-04 18:26:53,TWT21BU105UWVMG,Máy giặt Toshiba Inverter 9.5 kg TW-T21BU105UWV(MG),7890000,https://izola.vn/may-giat-toshiba-inverter-95-kg-tw-t21bu105uwvmg-TWT21BU105UWVMG
+2026-12-04,2026-12-04 18:26:53,DWF10L21SASE,Máy giặt lồng ngang Dream 10kg DWF10L21SASE,6800000,https://izola.vn/may-giat-long-ngang-dream-10kg-dwf10l21sase-DWF10L21SASE
+2026-12-04,2026-12-04 18:26:53,DWF10L31BASE,Máy giặt lồng ngang Dreame 10kg DWF10L31BASE,9400000,https://izola.vn/may-giat-long-ngang-dreame-10kg-dwf10l31base-DWF10L31BASE
+2026-12-04,2026-12-04 18:26:53,DWF10L32BASE,Máy giặt lồng ngang Dreame 10kg DWF10L32BASE,10400000,https://izola.vn/may-giat-long-ngang-dreame-10kg-dwf10l32base-DWF10L32BASE
+2026-12-04,2026-12-04 18:26:53,DWF12L21SASE,Máy giặt lồng ngang Dreame 12kg DWF12L21SASE,7350000,https://izola.vn/may-giat-long-ngang-dreame-12kg-dwf12l21sase-DWF12L21SASE
+2026-12-04,2026-12-04 18:26:53,DWT10D31BASE,Máy giặt lồng đứng Dreame 10kg DWT10D31BASE,5300000,https://izola.vn/may-giat-long-dung-dreame-10kg-dwt10d31base-DWT10D31BASE
+2026-12-04,2026-12-04 18:26:53,DWT12D31BASE,Máy giặt lồng đứng Dreame 12kg DWT12D31BASE,6050000,https://izola.vn/may-giat-long-dung-dreame-12kg-dwt12d31base-DWT12D31BASE
+2026-12-04,2026-12-04 18:26:53,WDQA1043BT,Máy giặt sấy Hisense Inverter giặt 10.5 kg - sấy 7 kg WDQA1043BT,7790000,https://izola.vn/may-giat-say-hisense-inverter-giat-105-kg-say-7-kg-wdqa1043bt-WDQA1043BT
+2026-12-04,2026-12-04 18:26:53,FV1411D4B,Máy giặt sấy LG Inverter giặt 11 kg - sấy 7 kg FV1411D4B,9300000,https://izola.vn/may-giat-say-lg-inverter-giat-11-kg-say-7-kg-fv1411d4b-FV1411D4B
+2026-12-04,2026-12-04 18:26:53,NAV10FC1LVT,Máy giặt sấy Panasonic NA-V10FC1LVT 10/2kg,12190000,https://izola.vn/may-giat-say-panasonic-na-v10fc1lvt-102kg-NAV10FC1LVT
+2026-12-04,2026-12-04 18:26:53,EC412DB,Máy hút bụi Electrolux EC41-2DB,2690000,https://izola.vn/may-hut-bui-electrolux-ec41-2db-EC412DB
+2026-12-04,2026-12-04 18:26:53,TY9639WO,Máy hút bụi cầm tay không dây Tefal TY9639WO,2990000,https://izola.vn/may-hut-bui-cam-tay-khong-day-tefal-ty9639wo-TY9639WO
+2026-12-04,2026-12-04 18:26:53,AQARV18QEU,Máy lạnh Aqua Inverter 2 HP AQA-RV18QEU,10690000,https://izola.vn/may-lanh-aqua-inverter-2hp-aqa-rv18qeurv18qen-AQARV18QEU
+2026-12-04,2026-12-04 18:26:53,GC09IB36,Máy lạnh Casper Inverter 1 HP GC-09IB36,4850000,https://izola.vn/may-lanh-casper-inverter-1-hp-gc-09ib36-GC09IB36
+2026-12-04,2026-12-04 18:26:53,JC09IU36,Máy lạnh Casper Inverter 1 HP JC-09IU36,6990000,https://izola.vn/may-lanh-casper-inverter-1-hp-jc-09iu36-JC09IU36
+2026-12-04,2026-12-04 18:26:53,FTKB25ZVMV,Máy lạnh Daikin Inverter 1 HP FTKB25ZVMV,11990000,https://izola.vn/may-lanh-daikin-inverter-1-hp-ftkb25zvmv-FTKB25ZVMV
+2026-12-04,2026-12-04 18:26:53,FTKF60XVMV,Máy lạnh Daikin Inverter 2.5 HP FTKF60XVMV,23390000,https://izola.vn/may-lanh-daikin-inverter-25-hp-ftkf60xvmv-FTKF60XVMV
+2026-12-04,2026-12-04 18:26:53,HSC09TMU,Máy lạnh Funiki 1 HP HSC09TMU,7722000,https://izola.vn/may-lanh-funiki-1-hp-hsc09tmu-HSC09TMU
+2026-12-04,2026-12-04 18:26:53,AMORE12CN,Máy lạnh Gree 1.5HP AMORE12CN,8090000,https://izola.vn/may-lanh-gree-15hp-amore12cn-AMORE12CN
+2026-12-04,2026-12-04 18:26:53,MSAFII10CRN8,Máy lạnh Midea 1 HP MSAFII-10CRN8,4490000,https://izola.vn/may-lanh-midea-1-hp-msafii-10crn8-MSAFII10CRN8
+2026-12-04,2026-12-04 18:26:53,MSAFII13CRN8,Máy lạnh Midea 1.5 HP MSAFII-13CRN8,5590000,https://izola.vn/may-lanh-midea-15-hp-msafii-13crn8-MSAFII13CRN8
+2026-12-04,2026-12-04 18:26:53,MSYJY25VF,Máy lạnh Mitsubishi Electric Inverter 1 HP MSY-JY25VF,10390000,https://izola.vn/may-lanh-mitsubishi-electric-inverter-1-hp-msy-jy25vf-MSYJY25VF
+2026-12-04,2026-12-04 18:26:53,MSYJY35VF,Máy lạnh Mitsubishi Electric Inverter 1.5 HP MSY-JY35VF,10790000,https://izola.vn/may-lanh-mitsubishi-electric-inverter-15-hp-msy-jy35vf-MSYJY35VF
+2026-12-04,2026-12-04 18:26:53,NISC09R2U51,Máy lạnh Nagakawa Inverter 1 HP NIS-C09R2U51,6490000,https://izola.vn/may-lanh-nagakawa-inverter-1-hp-nis-c09r2u51-NISC09R2U51
+2026-12-04,2026-12-04 18:26:53,NISC12R2U51,Máy lạnh Nagakawa Inverter 1.5 HP NIS-C12R2U51,7790000,https://izola.vn/may-lanh-nagakawa-inverter-15-hp-nis-c12r2u51-NISC12R2U51
+2026-12-04,2026-12-04 18:26:53,AR13DYHZAWKNSV,Máy lạnh Samsung Inverter 1.5 HP AR13DYHZAWKXN/SV,7090000,https://izola.vn/may-lanh-samsung-inverter-15-hp-ar13dyhzawkxnsv-AR13DYHZAWKNSV
+2026-12-04,2026-12-04 18:26:53,TEP13CSDF1I,Máy lạnh TCL Inverter 1.5 HP TEP-13CSD/F1I,7990000,https://izola.vn/may-lanh-tcl-inverter-15-hp-tep-13csdf1i-TEP13CSDF1I
+2026-12-04,2026-12-04 18:26:53,RASH10S5KCV2GV,Máy lạnh Toshiba Inverter 1 HP RAS-H10S5KCV2G-V,11490000,https://izola.vn/may-lanh-toshiba-inverter-1-hp-ras-h10s5kcv2g-v-RASH10S5KCV2GV
+2026-12-04,2026-12-04 18:26:53,EDV904H3WC,Máy sấy thông hơi Electrolux 9 kg EDV904H3WC,10990000,https://izola.vn/may-say-thong-hoi-electrolux-9-kg-edv904h3wc-EDV904H3WC
+2026-12-04,2026-12-04 18:26:53,HDV680AW,Máy sấy thông hơi Funiki 8 kg HDV 680AW,7722000,https://izola.vn/may-say-thong-hoi-funiki-8-kg-hdv-680aw-HDV680AW
+2026-12-04,2026-12-04 18:26:53,MXGS1WRA,Máy xay cầm tay Panasonic MX-GS1WRA,990000,https://izola.vn/may-xay-cam-tay-panasonic-mx-gs1wra-MXGS1WRA
+2026-12-04,2026-12-04 18:26:53,MKGB3WRA,Máy đánh trứng Panasonic MK-GB3WRA,1190000,https://izola.vn/may-danh-trung-panasonic-mk-gb3wra-MKGB3WRA
+2026-12-04,2026-12-04 18:26:53,E6AF1520K,Nồi chiên không dầu 5 lít Electrolux E6AF1-520K,1990000,https://izola.vn/noi-chien-khong-dau-5-lit-electrolux-e6af1-520k-E6AF1520K
+2026-12-04,2026-12-04 18:26:53,KFAF42MVST,Nồi chiên không dầu Sharp KF-AF42MV-ST,1090000,https://izola.vn/noi-chien-khong-dau-sharp-kf-af42mv-st-KFAF42MVST
+2026-12-04,2026-12-04 18:26:53,AF74CS1SRVNH,Nồi Chiên Không Dầu Toshiba AF-74CS1SRVN(H),2090000,https://izola.vn/noi-chien-khong-dau-toshiba-af-74cs1srvnh-AF74CS1SRVNH
+2026-12-04,2026-12-04 18:26:53,NFCC500SRA,Nồi chiên không dâu Panasonic 5 lít NF-CC500SRA,3890000,https://izola.vn/noi-chien-khong-dau-panasonic-5-lit-nf-cc500sra-NFCC500SRA
+2026-12-04,2026-12-04 18:26:53,FW501815,Nồi chiên không dầu 11L Tefal FW501815,3190000,https://izola.vn/noi-chien-khong-dau-11l-tefal-fw501815-FW501815
+2026-12-04,2026-12-04 18:26:53,KFAF70EVST,Nồi chiên không dầu 7L Sharp KF-AF70EV-ST,2390000,https://izola.vn/noi-chien-khong-dau-7l-sharp-kf-af70ev-st-KFAF70EVST
+2026-12-04,2026-12-04 18:26:53,FAF40M,Nồi chiên không dầu Ferroli FAF-4.0M 4 lít,590000,https://izola.vn/noi-chien-khong-dau-ferroli-faf-40m-4-lit-FAF40M
+2026-12-04,2026-12-04 18:26:53,HSAF502B,Nồi chiên không dầu Hafele HS-AF502B (535.43.713),1490000,https://izola.vn/noi-chien-khong-dau-hafele-hs-af502b-53543713-HSAF502B
+2026-12-04,2026-12-04 18:26:53,KG12AF1A,Nồi chiên không dầu Kangaroo KG12AF1A 12 lít,2090000,https://izola.vn/noi-chien-khong-dau-kangaroo-kg12af1a-12-lit-KG12AF1A
+2026-12-04,2026-12-04 18:26:53,KG42AF1,Nồi chiên không dầu Kangaroo KG42AF1 4 lít,1790000,https://izola.vn/noi-chien-khong-dau-kangaroo-kg42af1-4-lit-KG42AF1
+2026-12-04,2026-12-04 18:26:53,KG55AF1A,Nồi chiên không dầu Kangaroo KG55AF1A 4.7 lít,2090000,https://izola.vn/noi-chien-khong-dau-kangaroo-kg55af1a-47-lit-KG55AF1A
+2026-12-04,2026-12-04 18:26:53,NFCC150WRA,Nồi chiên không dầu Panasonic 4 lít NF-CC150WRA,2690000,https://izola.vn/noi-chien-khong-dau-panasonic-4-lit-nf-cc150wra-NFCC150WRA
+2026-12-04,2026-12-04 18:26:53,KFAF50EVST,Nồi chiên không dầu Sharp KF-AF50EV-ST 5 lít,1590000,https://izola.vn/noi-chien-khong-dau-sharp-kf-af50ev-st-5-lit-KFAF50EVST
+2026-12-04,2026-12-04 18:26:53,KFAF60EVBK,Nồi chiên không dầu Sharp KF-AF60EV-BK 6 lít,1990000,https://izola.vn/noi-chien-khong-dau-sharp-kf-af60ev-bk-6-lit-KFAF60EVBK
+2026-12-04,2026-12-04 18:26:53,KFAF68EPVBK,Nồi chiên không dầu Sharp KF-AF68EPV-BK 6.8 lít,1990000,https://izola.vn/noi-chien-khong-dau-sharp-kf-af68epv-bk-68-lit-KFAF68EPVBK
+2026-12-04,2026-12-04 18:26:53,KFAF70EVBK,Nồi chiên không dầu Sharp KF-AF70EV-BK,2290000,https://izola.vn/noi-chien-khong-dau-sharp-kf-af70ev-bk-KFAF70EVBK
+2026-12-04,2026-12-04 18:26:53,EY501D15,Nồi chiên không dầu Tefal 4.2 lít EY501D15,1690000,https://izola.vn/noi-chien-khong-dau-tefal-42-lit-ey501d15-EY501D15
+2026-12-04,2026-12-04 18:26:53,EY505815,Nồi chiên không dầu Tefal 4.2 lít EY505815,1790000,https://izola.vn/noi-chien-khong-dau-tefal-42-lit-ey505815-EY505815
+2026-12-04,2026-12-04 18:26:53,EY505D15,Nồi chiên không dầu Tefal EY505D15,2090000,https://izola.vn/noi-chien-khong-dau-tefal-ey505d15-EY505D15
+2026-12-04,2026-12-04 18:26:53,EY855D68,Nồi chiên không dầu Tefal EY855D68,2290000,https://izola.vn/noi-chien-khong-dau-tefal-ey855d68-EY855D68
+2026-12-04,2026-12-04 18:26:53,EY905D10,Nồi chiên không dầu Tefal EY905D10,2490000,https://izola.vn/noi-chien-khong-dau-tefal-ey905d10-EY905D10
+2026-12-04,2026-12-04 18:26:53,AF602A,Nồi chiên không dầu cỡ lớn Hafele AF-602A (11L),2790000,https://izola.vn/noi-chien-khong-dau-co-lon-hafele-af-602a-11l-AF602A
+2026-12-04,2026-12-04 18:26:53,FW201815,Nồi chiên không dầu kết hợp hấp 6.5L Tefal FW201815,3090000,https://izola.vn/noi-chien-khong-dau-ket-hop-hap-65l-tefal-fw201815-FW201815
+2026-12-04,2026-12-04 18:26:53,RC10DH2PVW,Nồi cơm điện tử Toshiba 1 lít RC-10DH2PV(W),1190000,https://izola.vn/noi-com-dien-tu-toshiba-1-lit-rc-10dh2pvw-RC10DH2PVW
+2026-12-04,2026-12-04 18:26:53,SHD7727,Quạt điều hòa Sunhouse SHD7727,3390000,https://izola.vn/quat-dieu-hoa-sunhouse-shd7727-SHD7727
+2026-12-04,2026-12-04 18:26:53,P41U,Quạt đứng KDK P41U,1790000,https://izola.vn/quat-dung-kdk-p41u-P41U
+2026-12-04,2026-12-04 18:26:53,E32HAC110,Smart Tivi Casper HD 32 Inch E32HAC110,3050000,https://izola.vn/smart-tivi-casper-hd-32-inch-e32hac110-E32HAC110
+2026-12-04,2026-12-04 18:26:53,43UA7350PSB,Smart Tivi LG AI 4K 43 Inch 43UA7350PSB,6300000,https://izola.vn/smart-tivi-lg-ai-4k-43-inch-43ua7350psb-43UA7350PSB
+2026-12-04,2026-12-04 18:26:53,55UA7350PSB,Smart Tivi LG AI 4K 55 Inch 55UA7350PSB,9000000,https://izola.vn/smart-tivi-lg-ai-4k-55-inch-55ua7350psb-55UA7350PSB
+2026-12-04,2026-12-04 18:26:53,43DU7000,Smart Tivi Samsung 4K 43 inch 43DU7000,5250000,https://izola.vn/smart-tivi-samsung-4k-43-inch-43du7000-43DU7000
+2026-12-04,2026-12-04 18:26:53,43FGK610,Smart tivi Casper Full HD 43 Inch 43FGK610,4750000,https://izola.vn/smart-tivi-casper-full-hd-43-inch-43fgk610-43FGK610
+2026-12-04,2026-12-04 18:26:53,65Q60DA,Smart tivi QLED Samsung 4K 65 Inch 65Q60DA,11300000,https://izola.vn/smart-tivi-qled-samsung-4k-65-inch-65q60da-65Q60DA
+2026-12-04,2026-12-04 18:26:53,65DU7700,Smart tivi Samsung 4K 65 Inch 65DU7700,10690000,https://izola.vn/smart-tivi-samsung-4k-65-inch-65du7700-65DU7700
+2026-12-04,2026-12-04 18:26:53,65DU8000,Smart tivi Samsung 4K 65 Inch 65DU8000,10600000,https://izola.vn/smart-tivi-samsung-4k-65-inch-65du8000-65DU8000
+2026-12-04,2026-12-04 18:26:53,85DU8000,Smart tivi Samsung 4K 85 Inch 85DU8000,23500000,https://izola.vn/smart-tivi-samsung-4k-85-inch-85du8000-85DU8000
+2026-12-04,2026-12-04 18:26:53,VH1009HP3,Tủ mát Sanaky Inverter 900L VH-1009HP3,23790000,https://izola.vn/tu-mat-sanaky-inverter-900l-vh-1009hp3-VH1009HP3
+2026-12-04,2026-12-04 18:26:53,VH1209HP,Tủ Mát Sanaky VH-1209HP,24490000,https://izola.vn/tu-mat-sanaky-vh-1209hp-VH1209HP
+2026-12-04,2026-12-04 18:26:53,VH2589K,Tủ Mát Sanaky VH-2589K,8890000,https://izola.vn/tu-mat-sanaky-vh-2589k-VH2589K
+2026-12-04,2026-12-04 18:26:53,SC5GMR80H,Tủ giặt hấp sấy LG Styler SC5GMR80H,74990000,https://izola.vn/tu-giat-hap-say-lg-styler-sc5gmr80h-SC5GMR80H
+2026-12-04,2026-12-04 18:26:53,LSI63BLMA,Tủ lạnh LG Inverter 641 lít Side By Side LSI63BLMA,35982000,https://izola.vn/tu-lanh-lg-inverter-641-lit-side-by-side-lsi63blma-LSI63BLMA
+2026-12-04,2026-12-04 18:26:53,GRRS775WIPMV06MG,Tủ lạnh Toshiba Inverter 596 lít GR-RS775WI-PMV(06)-MG,13390000,https://izola.vn/tu-lanh-toshiba-inverter-596-lit-gr-rs775wi-pmv06-mg-GRRS775WIPMV06MG
+2026-12-04,2026-12-04 18:26:53,VH218KL,Tủ mát Sanaky 170 lít VH-218KL,7390000,https://izola.vn/tu-mat-sanaky-170-lit-vh-218kl-VH218KL
+2026-12-04,2026-12-04 18:26:53,VH1009HP,Tủ mát Sanaky 900L VH-1009HP,21790000,https://izola.vn/tu-mat-sanaky-vh-1009hp-dung-tich-1000-lit-VH1009HP
+2026-12-04,2026-12-04 18:26:53,VH230VD,Tủ Đông Sanaky VH-230VD,7790000,https://izola.vn/tu-dong-sanaky-vh-230vd-VH230VD
+2026-12-04,2026-12-04 18:26:53,VH3699A4K,Tủ đông Sanaky VH-3699A4K,7390000,https://izola.vn/tu-dong-sanaky-vh-3699a4k-VH3699A4K
+2026-12-04,2026-12-04 18:26:53,VH4099W2KD,Tủ đông Sanaky VH-4099W2KD,7090000,https://izola.vn/tu-dong-sanaky-vh-4099w2kd-VH4099W2KD
+2026-12-04,2026-12-04 18:26:53,KT17SH2NV,Ấm siêu tốc Toshiba KT-17SH2NV,590000,https://izola.vn/am-sieu-toc-toshiba-kt-17sh2nv-KT17SH2NV
