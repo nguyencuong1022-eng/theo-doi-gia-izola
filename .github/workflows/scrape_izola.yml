@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies and Playwright
         run: |
           pip install playwright beautifulsoup4 lxml requests
-          playwright install chromium
+          playwright install chromium --with-deps
 
       - name: Run scraper
         run: python scraper.py
