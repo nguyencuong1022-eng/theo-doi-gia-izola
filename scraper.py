@@ -3,303 +3,293 @@ import json
 import os
 import re
 import time
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin, urlparse
-from bs4 import BeautifulSoup
-import requests
+import xml.etree.ElementTree as ET
 
-BASE_URL = "https://izola.vn/"
-DOMAIN = "izola.vn"
-CSV_PATH = "data/price_history_7d.csv"
-RETENTION_DAYS = 7
-MAX_URLS = 5000
-MAX_WORKERS = 4
+import requests
+from bs4 import BeautifulSoup
+
+BASE_URL = "https://izola.vn"
+OUTPUT_FILE = "data/price_history_7d.csv"
+DAYS_TO_KEEP = 7
+MAX_URLS = 2500
+MAX_WORKERS = 12
+REQUEST_TIMEOUT = 15
 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/128.0.0.0 Safari/537.36"
+        "Chrome/124.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8",
+    "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.8",
 }
 
-VN_TZ = timezone(timedelta(hours=7))
+EXCLUDED_PATHS = (
+    "/tin-tuc", "/blog", "/chinh-sach", "/lien-he", "/gioi-thieu",
+    "/huong-dan", "/gio-hang", "/thanh-toan", "/tai-khoan", "/tim-kiem",
+    "/khuyen-mai", "/tuyen-dung", "/he-thong-cua-hang"
+)
 
 
-def is_same_domain(url: str) -> bool:
-    netloc = urlparse(url).netloc.lower().replace("www.", "")
-    return netloc == DOMAIN
+def get_vn_now():
+    return datetime.now(timezone(timedelta(hours=7)))
 
 
-def fetch_html(url: str, timeout: int = 20) -> str | None:
+def normalize_url(url):
+    parsed = urlparse(url)
+    clean = f"{parsed.scheme}://{parsed.netloc}{parsed.path}".rstrip("/")
+    return clean
+
+
+def is_candidate_product_url(url):
+    parsed = urlparse(url)
+    if parsed.netloc not in ("izola.vn", "www.izola.vn"):
+        return False
+    path = parsed.path.rstrip("/")
+    if not path or path == "/":
+        return False
+    lower_path = path.lower()
+    if any(lower_path.startswith(p) for p in EXCLUDED_PATHS):
+        return False
+    if any(lower_path.endswith(ext) for ext in (".jpg", ".png", ".webp", ".pdf", ".xml", ".css", ".js")):
+        return False
+    # Link sản phẩm izola thường có dấu gạch ngang và chứa ít nhất 1 chữ số (kích thước, dung tích, model...)
+    slug = path.strip("/").split("/")[-1]
+    return "-" in slug and bool(re.search(r"\d", slug))
+
+
+def fetch_sitemap_urls():
+    urls = set()
+    sitemap_candidates = [
+        f"{BASE_URL}/sitemap.xml",
+        f"{BASE_URL}/sitemap_products.xml",
+        f"{BASE_URL}/product-sitemap.xml",
+    ]
+    visited_sitemaps = set()
+
+    while sitemap_candidates:
+        sm_url = sitemap_candidates.pop(0)
+        if sm_url in visited_sitemaps:
+            continue
+        visited_sitemaps.add(sm_url)
+        try:
+            resp = requests.get(sm_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            if resp.status_code != 200 or "<" not in resp.text:
+                continue
+            root = ET.fromstring(resp.text.encode("utf-8"))
+            for elem in root.iter():
+                if elem.tag.endswith("loc") and elem.text:
+                    loc = elem.text.strip()
+                    if loc.endswith(".xml"):
+                        if loc not in visited_sitemaps:
+                            sitemap_candidates.append(loc)
+                    elif is_candidate_product_url(loc):
+                        urls.add(normalize_url(loc))
+        except Exception:
+            continue
+    return urls
+
+
+def crawl_homepage_and_categories():
+    urls = set()
+    to_visit = [BASE_URL]
+    visited = set()
+
+    while to_visit and len(visited) < 60:
+        current = to_visit.pop(0)
+        if current in visited:
+            continue
+        visited.add(current)
+        try:
+            resp = requests.get(current, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+            if resp.status_code != 200:
+                continue
+            soup = BeautifulSoup(resp.text, "lxml")
+            for a in soup.find_all("a", href=True):
+                full_url = normalize_url(urljoin(BASE_URL, a["href"]))
+                parsed = urlparse(full_url)
+                if parsed.netloc not in ("izola.vn", "www.izola.vn"):
+                    continue
+                if is_candidate_product_url(full_url):
+                    urls.add(full_url)
+                elif len(visited) < 40 and parsed.path.count("/") <= 2 and full_url not in visited:
+                    if not any(parsed.path.lower().startswith(p) for p in EXCLUDED_PATHS):
+                        to_visit.append(full_url)
+        except Exception:
+            continue
+    return urls
+
+
+def parse_price_number(raw):
+    if raw is None:
+        return 0
+    if isinstance(raw, (int, float)):
+        val = int(round(raw))
+        return val if 50000 <= val <= 1000000000 else 0
+    digits = re.sub(r"[^\d]", "", str(raw))
+    if not digits:
+        return 0
+    val = int(digits)
+    return val if 50000 <= val <= 1000000000 else 0
+
+
+def extract_from_json_ld(soup):
+    for script in soup.find_all("script", type="application/ld+json"):
+        if not script.string:
+            continue
+        try:
+            data = json.loads(script.string)
+            items = data if isinstance(data, list) else [data]
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                graph = item.get("@graph")
+                if isinstance(graph, list):
+                    items.extend(graph)
+                if item.get("@type") == "Product":
+                    name = (item.get("name") or "").strip()
+                    sku = (item.get("sku") or item.get("mpn") or "").strip()
+                    offers = item.get("offers")
+                    price = 0
+                    if isinstance(offers, dict):
+                        price = parse_price_number(offers.get("price") or offers.get("lowPrice"))
+                    elif isinstance(offers, list) and offers:
+                        price = parse_price_number(offers[0].get("price") or offers[0].get("lowPrice"))
+                    if name and price > 0:
+                        return name, price, sku
+        except Exception:
+            continue
+    return "", 0, ""
+
+
+def scrape_product(url):
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=timeout)
-        resp.raise_for_status()
-        resp.encoding = resp.apparent_encoding or "utf-8"
-        return resp.text
+        time.sleep(0.05)
+        resp = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+        if resp.status_code != 200:
+            return None
+
+        soup = BeautifulSoup(resp.text, "lxml")
+
+        # 1. Ưu tiên đọc dữ liệu chuẩn JSON-LD Schema Product
+        name, price, sku = extract_from_json_ld(soup)
+
+        # 2. Fallback đọc thẻ H1 và các thẻ giá phổ biến trên trang chi tiết sản phẩm
+        if not name:
+            h1 = soup.find("h1")
+            if h1:
+                name = h1.get_text(" ", strip=True)
+
+        if not name:
+            return None
+
+        if price <= 0:
+            meta_price = soup.find("meta", property="product:price:amount") or soup.find("meta", itemprop="price")
+            if meta_price and meta_price.get("content"):
+                price = parse_price_number(meta_price["content"])
+
+        if price <= 0:
+            price_selectors = [
+                "[itemprop='price']",
+                ".special-price .price",
+                ".product-price",
+                ".price-new",
+                ".current-price",
+                ".gia-ban",
+                ".price",
+                "[class*='price']",
+            ]
+            for sel in price_selectors:
+                for el in soup.select(sel):
+                    # Bỏ qua giá gạch ngang (giá niêm yết cũ)
+                    cls_str = " ".join(el.get("class", [])).lower()
+                    if any(k in cls_str for k in ("old", "compare", "del", "through", "gach")):
+                        continue
+                    candidate = parse_price_number(el.get("content") or el.get_text(" ", strip=True))
+                    if candidate > 0:
+                        price = candidate
+                        break
+                if price > 0:
+                    break
+
+        if price <= 0:
+            return None
+
+        slug = urlparse(url).path.strip("/").split("/")[-1]
+        if not sku:
+            parts = slug.split("-")
+            sku = parts[-1].upper() if parts else slug
+
+        return {
+            "sku_or_slug": sku,
+            "product_name": name,
+            "price_vnd": price,
+            "url": url,
+        }
     except Exception:
         return None
 
 
-def parse_sitemap_urls(sitemap_url: str, seen_sitemaps: set[str], out_urls: list[str]) -> None:
-    if sitemap_url in seen_sitemaps or len(out_urls) >= MAX_URLS * 2:
-        return
-    seen_sitemaps.add(sitemap_url)
+def main():
+    now_vn = get_vn_now()
+    today_str = now_vn.strftime("%Y-%m-%d")
+    scraped_at_str = now_vn.strftime("%Y-%m-%d %H:%M:%S")
 
-    xml_text = fetch_html(sitemap_url, timeout=20)
-    if not xml_text:
-        return
+    print("Đang thu thập danh sách URL từ izola.vn...")
+    urls = fetch_sitemap_urls()
+    if len(urls) < 50:
+        urls.update(crawl_homepage_and_categories())
 
-    try:
-        root = ET.fromstring(xml_text)
-    except ET.ParseError:
-        return
+    url_list = sorted(urls)[:MAX_URLS]
+    print(f"Tìm thấy {len(url_list)} URL sản phẩm tiềm năng. Bắt đầu lấy giá...")
 
-    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-
-    for loc in root.findall(".//sm:sitemap/sm:loc", ns):
-        if loc.text:
-            parse_sitemap_urls(loc.text.strip(), seen_sitemaps, out_urls)
-
-    for loc in root.findall(".//sm:url/sm:loc", ns):
-        if loc.text:
-            u = loc.text.strip()
-            if is_same_domain(u):
-                out_urls.append(u)
-
-
-def is_likely_product_url(url: str) -> bool:
-    parsed = urlparse(url)
-    path = (parsed.path or "/").lower().strip("/")
-    if not path:
-        return False
-    skip_prefixes = (
-        "tin-tuc", "blog", "blogs", "gio-hang", "thanh-toan", "lien-he",
-        "chinh-sach", "quan-diem-kinh-doanh", "tai-khoan", "account",
-        "cart", "checkout", "danh-muc", "collections", "thuong-hieu",
-        "tag", "page", "pages", "doi-tra", "quy-dinh", "huong-dan",
-        "gioi-thieu", "bao-hanh", "khuyen-mai", "tuyen-dung", "tra-gop",
-        "search", "he-thong-cua-hang"
-    )
-    if any(path == p or path.startswith(p + "/") for p in skip_prefixes):
-        return False
-    if path.endswith((".jpg", ".jpeg", ".png", ".webp", ".gif", ".pdf", ".xml")):
-        return False
-    return True
-
-
-def extract_links_from_page(page_url: str) -> list[str]:
-    html = fetch_html(page_url, timeout=20)
-    if not html:
-        return []
-    soup = BeautifulSoup(html, "lxml")
-    found: list[str] = []
-    for a in soup.find_all("a", href=True):
-        full_url = urljoin(page_url, a["href"]).split("#")[0].split("?")[0].rstrip("/")
-        if is_same_domain(full_url) and is_likely_product_url(full_url):
-            found.append(full_url)
-    return found
-
-
-def discover_product_urls() -> list[str]:
-    urls: list[str] = []
-    seen_sitemaps: set[str] = set()
-
-    for sm in [
-        urljoin(BASE_URL, "sitemap.xml"),
-        urljoin(BASE_URL, "sitemap_index.xml"),
-        urljoin(BASE_URL, "product-sitemap.xml"),
-    ]:
-        parse_sitemap_urls(sm, seen_sitemaps, urls)
-
-    filtered: list[str] = []
-    seen_urls: set[str] = set()
-    for u in urls:
-        clean = u.split("#")[0].split("?")[0].rstrip("/")
-        if clean not in seen_urls and is_likely_product_url(clean):
-            seen_urls.add(clean)
-            filtered.append(clean)
-            if len(filtered) >= MAX_URLS:
-                break
-
-    if len(filtered) < 50:
-        home_links = extract_links_from_page(BASE_URL)
-        for u in home_links:
-            if u not in seen_urls:
-                seen_urls.add(u)
-                filtered.append(u)
-
-        seed_categories = list(dict.fromkeys(home_links))[:45]
-        for cat_url in seed_categories:
-            if len(filtered) >= MAX_URLS:
-                break
-            for u in extract_links_from_page(cat_url):
-                if u not in seen_urls:
-                    seen_urls.add(u)
-                    filtered.append(u)
-                    if len(filtered) >= MAX_URLS:
-                        break
-            time.sleep(0.2)
-
-    return filtered[:MAX_URLS]
-
-
-def extract_price_vnd(text: str) -> int | None:
-    matches = re.findall(r"(\d{1,3}(?:[.,]\d{3}){1,3})\s*(?:đ|vnđ|vnd|₫)?", text.lower())
-    candidates: list[int] = []
-    for raw in matches:
-        digits = re.sub(r"[.,]", "", raw)
-        if digits.isdigit():
-            val = int(digits)
-            if 100_000 <= val <= 500_000_000:
-                candidates.append(val)
-    return min(candidates) if candidates else None
-
-
-def extract_jsonld_price(soup: BeautifulSoup) -> int | None:
-    for script in soup.find_all("script", type="application/ld+json"):
-        try:
-            data = json.loads(script.string or "")
-        except Exception:
-            continue
-        items = data if isinstance(data, list) else [data]
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            graph = item.get("@graph", [item])
-            for node in graph:
-                if isinstance(node, dict) and node.get("@type") == "Product":
-                    offers = node.get("offers")
-                    if isinstance(offers, list) and offers:
-                        offers = offers[0]
-                    if isinstance(offers, dict):
-                        raw_price = str(offers.get("price") or offers.get("lowPrice") or "")
-                        digits = re.sub(r"[^\d]", "", raw_price)
-                        if digits.isdigit():
-                            val = int(digits)
-                            if 100_000 <= val <= 500_000_000:
-                                return val
-    return None
-
-
-def scrape_product(url: str, run_date: str, scraped_at: str) -> dict | None:
-    time.sleep(0.15)
-    html = fetch_html(url, timeout=20)
-    if not html:
-        return None
-
-    soup = BeautifulSoup(html, "lxml")
-
-    grid_cards = soup.select(".products .product, .product-list .product-item, .product-grid .item, .product-loop")
-    detail_box = soup.select_one(
-        ".single-product, .product-detail, .product-info, #product-detail, form.cart, .detail-product, .product-details"
-    )
-    if len(grid_cards) >= 3 and detail_box is None:
-        return None
-
-    h1 = soup.find("h1")
-    title = h1.get_text(" ", strip=True) if h1 else ""
-    if not title and soup.title:
-        title = soup.title.get_text(" ", strip=True)
-    if not title or title.lower() in ("chi tiết sản phẩm", "sản phẩm", "trang chủ"):
-        return None
-
-    price = extract_jsonld_price(soup)
-
-    if price is None:
-        search_root = detail_box if detail_box is not None else soup
-        price_nodes = search_root.select(
-            "[class*='price'], [id*='price'], [class*='gia'], [id*='gia'], .amount, ins, .special-price, .current-price"
-        )
-        for node in price_nodes:
-            txt = node.get_text(" ", strip=True)
-            val = extract_price_vnd(txt)
-            if val is not None:
-                price = val
-                break
-
-    if price is None:
-        return None
-
-    slug = urlparse(url).path.strip("/").split("/")[-1]
-    return {
-        "date": run_date,
-        "scraped_at": scraped_at,
-        "sku_or_slug": slug,
-        "product_name": title,
-        "price_vnd": price,
-        "url": url,
-    }
-
-
-def load_and_prune_history(cutoff_date_str: str) -> list[dict]:
-    if not os.path.exists(CSV_PATH):
-        return []
-
-    kept: list[dict] = []
-    with open(CSV_PATH, mode="r", encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            row_date = (row.get("date") or "").strip()
-            if row_date >= cutoff_date_str:
-                kept.append({
-                    "date": row_date,
-                    "scraped_at": (row.get("scraped_at") or "").strip(),
-                    "sku_or_slug": (row.get("sku_or_slug") or "").strip(),
-                    "product_name": (row.get("product_name") or "").strip(),
-                    "price_vnd": (row.get("price_vnd") or "").strip(),
-                    "url": (row.get("url") or "").strip(),
-                })
-    return kept
-
-
-def save_history(rows: list[dict]) -> None:
-    os.makedirs(os.path.dirname(CSV_PATH), exist_ok=True)
-    fieldnames = ["date", "scraped_at", "sku_or_slug", "product_name", "price_vnd", "url"]
-    with open(CSV_PATH, mode="w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def main() -> None:
-    now_vn = datetime.now(VN_TZ)
-    run_date = now_vn.strftime("%Y-%m-%d")
-    scraped_at = now_vn.strftime("%Y-%m-%d %H:%M:%S")
-    cutoff_date = (now_vn - timedelta(days=RETENTION_DAYS)).strftime("%Y-%m-%d")
-
-    existing_rows = [
-        r for r in load_and_prune_history(cutoff_date)
-        if r["date"] != run_date
-    ]
-
-    urls = discover_product_urls()
-    print(f"Tìm thấy {len(urls)} URL ứng viên trên {BASE_URL}")
-
-    new_rows: list[dict] = []
-    done_count = 0
+    results = []
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = {
-            executor.submit(scrape_product, url, run_date, scraped_at): url
-            for url in urls
-        }
+        futures = {executor.submit(scrape_product, u): u for u in url_list}
         for future in as_completed(futures):
-            done_count += 1
             item = future.result()
             if item:
-                new_rows.append(item)
-            if done_count % 200 == 0:
-                print(f"Đã quét {done_count}/{len(urls)} URL, lấy được {len(new_rows)} sản phẩm...")
+                results.append(item)
 
-    all_rows = existing_rows + new_rows
-    save_history(all_rows)
-    print(
-        f"Hoàn tất ngày {run_date}: lấy được {len(new_rows)} sản phẩm, "
-        f"tổng lưu {len(all_rows)} dòng (giữ từ {cutoff_date} trở đi)."
-    )
+    print(f"Đã lấy giá thành công cho {len(results)} sản phẩm.")
+
+    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+    cutoff_date = (now_vn - timedelta(days=DAYS_TO_KEEP)).strftime("%Y-%m-%d")
+
+    existing_rows = []
+    if os.path.exists(OUTPUT_FILE):
+        with open(OUTPUT_FILE, "r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                d = (row.get("date") or "").strip()
+                if d and d >= cutoff_date and d != today_str:
+                    existing_rows.append(row)
+
+    seen_urls = set()
+    today_rows = []
+    for item in sorted(results, key=lambda x: x["product_name"]):
+        if item["url"] in seen_urls:
+            continue
+        seen_urls.add(item["url"])
+        today_rows.append({
+            "date": today_str,
+            "scraped_at": scraped_at_str,
+            "sku_or_slug": item["sku_or_slug"],
+            "product_name": item["product_name"],
+            "price_vnd": item["price_vnd"],
+            "url": item["url"],
+        })
+
+    all_rows = existing_rows + today_rows
+    fieldnames = ["date", "scraped_at", "sku_or_slug", "product_name", "price_vnd", "url"]
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(all_rows)
 
 
 if __name__ == "__main__":
