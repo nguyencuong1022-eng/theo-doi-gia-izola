@@ -1,125 +1,102 @@
 import csv
-import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlparse
-import xml.etree.ElementTree as ET
-
-import requests
+from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
 BASE_URL = "https://izola.vn"
 OUTPUT_FILE = "data/price_history_7d.csv"
 DAYS_TO_KEEP = 7
-MAX_URLS = 800
 
-EXCLUDED_PATHS = (
-    "/tin-tuc", "/blog", "/chinh-sach", "/lien-he", "/gioi-thieu",
-    "/huong-dan", "/gio-hang", "/thanh-toan", "/tai-khoan", "/tim-kiem",
-    "/khuyen-mai", "/tuyen-dung", "/he-thong-cua-hang"
-)
+CATEGORY_PATHS = [
+    "/tivi",
+    "/may-lanh",
+    "/may-giat",
+    "/tu-lanh",
+    "/tu-dong-tu-mat",
+    "/may-loc-nuoc",
+    "/gia-dung",
+    "/noi-chien-khong-dau",
+    "/noi-com-dien",
+    "/bep-tu-bep-hong-ngoai",
+    "/may-say-quan-ao",
+    "/loa-am-thanh",
+]
 
 
 def get_vn_now():
     return datetime.now(timezone(timedelta(hours=7)))
 
 
-def is_candidate_product_url(url):
-    parsed = urlparse(url)
-    if parsed.netloc not in ("izola.vn", "www.izola.vn"):
-        return False
-    path = parsed.path.rstrip("/")
-    if not path or path == "/":
-        return False
-    lower_path = path.lower()
-    if any(lower_path.startswith(p) for p in EXCLUDED_PATHS):
-        return False
-    if any(lower_path.endswith(ext) for ext in (".jpg", ".png", ".webp", ".pdf", ".xml", ".css", ".js")):
-        return False
-    slug = path.strip("/").split("/")[-1]
-    return "-" in slug and bool(re.search(r"\d", slug))
-
-
-def fetch_sitemap_urls():
-    urls = set()
-    sitemap_candidates = [
-        f"{BASE_URL}/sitemap.xml",
-        f"{BASE_URL}/sitemap_products.xml",
-        f"{BASE_URL}/product-sitemap.xml",
-    ]
-    visited = set()
-    headers = {"User-Agent": "Mozilla/5.0"}
-
-    while sitemap_candidates:
-        sm_url = sitemap_candidates.pop(0)
-        if sm_url in visited:
-            continue
-        visited.add(sm_url)
-        try:
-            resp = requests.get(sm_url, headers=headers, timeout=15)
-            if resp.status_code != 200 or "<" not in resp.text:
-                continue
-            root = ET.fromstring(resp.text.encode("utf-8"))
-            for elem in root.iter():
-                if elem.tag.endswith("loc") and elem.text:
-                    loc = elem.text.strip()
-                    if loc.endswith(".xml"):
-                        if loc not in visited:
-                            sitemap_candidates.append(loc)
-                    elif is_candidate_product_url(loc):
-                        parsed = urlparse(loc)
-                        urls.add(f"{parsed.scheme}://{parsed.netloc}{parsed.path}".rstrip("/"))
-        except Exception:
-            continue
-    return sorted(urls)[:MAX_URLS]
-
-
-def valid_price(val):
-    try:
-        num = int(round(float(val)))
-        return num if 100000 <= num <= 500000000 else 0
-    except Exception:
+def parse_price(text):
+    if not text:
         return 0
+    m = re.search(r"(\d{1,3}(?:[.,]\d{3})+)\s*[đ₫]", text)
+    if not m:
+        return 0
+    val = int(re.sub(r"[^\d]", "", m.group(1)))
+    return val if 100000 <= val <= 500000000 else 0
 
 
-def find_price_in_json(obj):
-    if isinstance(obj, dict):
-        # Ưu tiên các trường giá bán thực tế trước giá niêm yết
-        for key in ("sale_price", "special_price", "final_price", "discount_price", "price", "gia_ban", "gia"):
-            if key in obj:
-                p = valid_price(obj[key])
-                if p > 0:
-                    return p
-        for v in obj.values():
-            p = find_price_in_json(v)
-            if p > 0:
-                return p
-    elif isinstance(obj, list):
-        for item in obj:
-            p = find_price_in_json(item)
-            if p > 0:
-                return p
-    return 0
+def extract_cards_from_page(page):
+    items = page.evaluate("""() => {
+        const out = [];
+        for (const a of document.querySelectorAll('a[href]')) {
+            const text = (a.innerText || '').trim();
+            if (text.length >= 8 && /\\d{1,3}([.,]\\d{3})+\\s*[đ₫]/.test(text)) {
+                out.push({ href: a.href, text: text });
+            }
+        }
+        return out;
+    }""")
+
+    products = {}
+    for item in items:
+        url = item["href"].split("?")[0].rstrip("/")
+        parsed = urlparse(url)
+        if parsed.netloc not in ("izola.vn", "www.izola.vn"):
+            continue
+        path = parsed.path.strip("/")
+        if not path or "/" in path:
+            continue
+
+        lines = [ln.strip() for ln in item["text"].splitlines() if ln.strip()]
+        price = 0
+        name_candidates = []
+        for ln in lines:
+            p = parse_price(ln)
+            if p > 0 and price == 0:
+                price = p
+            elif not re.search(r"(^\d[\d.,]*\s*[đ₫]?$|^-\d+%$|bán chạy|trả góp|tạm hết hàng|quà tặng)", ln, re.I):
+                if len(ln) >= 8:
+                    name_candidates.append(ln)
+
+        if price > 0 and name_candidates:
+            name = max(name_candidates, key=len)
+            sku = path.split("-")[-1].upper() if "-" in path else path
+            products[url] = {
+                "sku_or_slug": sku,
+                "product_name": name,
+                "price_vnd": price,
+                "url": url,
+            }
+    return products
 
 
 def main():
     now_vn = get_vn_now()
     today_str = now_vn.strftime("%Y-%m-%d")
     scraped_at_str = now_vn.strftime("%Y-%m-%d %H:%M:%S")
+    all_products = {}
 
-    print("Đang thu thập danh sách URL từ sitemap izola.vn...")
-    url_list = fetch_sitemap_urls()
-    print(f"Sẽ quét {len(url_list)} URL bằng Chromium (nghe lén API + đọc DOM)...")
-
-    results = []
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True,
             args=["--disable-blink-features=AutomationControlled", "--no-sandbox"]
         )
         context = browser.new_context(
-            viewport={"width": 1366, "height": 768},
+            viewport={"width": 1366, "height": 900},
             locale="vi-VN",
             timezone_id="Asia/Ho_Chi_Minh",
             user_agent=(
@@ -128,76 +105,32 @@ def main():
                 "Chrome/124.0.0.0 Safari/537.36"
             )
         )
-        # Ẩn dấu vết webdriver để vượt qua tường lửa chống bot
         context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
         context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
-
         page = context.new_page()
-        captured_jsons = []
 
-        def on_response(response):
+        pages_to_crawl = [BASE_URL] + [urljoin(BASE_URL, c) for c in CATEGORY_PATHS]
+        for cat_url in pages_to_crawl:
             try:
-                ct = response.headers.get("content-type", "")
-                if "json" in ct and response.status == 200:
-                    captured_jsons.append(response.json())
-            except Exception:
-                pass
-
-        page.on("response", on_response)
-
-        for idx, url in enumerate(url_list, 1):
-            captured_jsons.clear()
-            try:
-                page.goto(url, wait_until="networkidle", timeout=20000)
-                page.wait_for_timeout(1200)
-
-                # 1. Lấy tên sản phẩm từ thẻ H1 hoặc tiêu đề trang
-                name = ""
-                h1 = page.locator("h1").first
-                if h1.count() > 0:
-                    name = h1.inner_text().strip()
-                if not name:
-                    title = page.title().strip()
-                    name = title.split("|")[0].split("- Izola")[0].strip()
-
-                # 2. Ưu tiên tìm giá từ các gói tin JSON API vừa bắt được
-                price = 0
-                for jdata in captured_jsons:
-                    price = find_price_in_json(jdata)
-                    if price > 0:
+                page.goto(cat_url, wait_until="domcontentloaded", timeout=10000)
+                page.wait_for_timeout(1500)
+                for _ in range(5):
+                    btn = page.locator("button:has-text('Xem thêm'), a:has-text('Xem thêm')").first
+                    if btn.count() > 0 and btn.is_visible():
+                        btn.click()
+                        page.wait_for_timeout(800)
+                    else:
                         break
-
-                # 3. Fallback: đọc trực tiếp toàn bộ chữ hiển thị trên màn hình đã render
-                if price <= 0:
-                    visible_text = page.inner_text("body")
-                    for m in re.finditer(r"(\d{1,3}(?:[.,]\d{3})+)\s*(?:đ|₫|VND)", visible_text, re.IGNORECASE):
-                        digits = re.sub(r"[^\d]", "", m.group(1))
-                        candidate = valid_price(digits)
-                        if candidate > 0:
-                            price = candidate
-                            break
-
-                if idx == 1:
-                    print(f"[KIỂM TRA MẪU #1] URL: {url} | Tên: {name} | Giá: {price} | Số gói JSON: {len(captured_jsons)}")
-
-                if name and price > 0:
-                    slug = urlparse(url).path.strip("/").split("/")[-1]
-                    sku = slug.split("-")[-1].upper() if "-" in slug else slug
-                    results.append({
-                        "sku_or_slug": sku,
-                        "product_name": name,
-                        "price_vnd": price,
-                        "url": url,
-                    })
-
-                if idx % 100 == 0:
-                    print(f"Đã xử lý {idx}/{len(url_list)} URL — Lấy được {len(results)} sản phẩm...")
+                found = extract_cards_from_page(page)
+                all_products.update(found)
+                print(f"Quét {cat_url}: gom được {len(all_products)} sản phẩm")
             except Exception:
                 continue
 
         browser.close()
 
-    print(f"Hoàn tất! Đã lấy giá thành công cho {len(results)} sản phẩm.")
+    results = list(all_products.values())
+    print(f"HOÀN TẤT! Tổng cộng lấy được {len(results)} sản phẩm từ Izola.")
 
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
     cutoff_date = (now_vn - timedelta(days=DAYS_TO_KEEP)).strftime("%Y-%m-%d")
@@ -211,20 +144,17 @@ def main():
                 if d and d >= cutoff_date and d != today_str:
                     existing_rows.append(row)
 
-    seen_urls = set()
-    today_rows = []
-    for item in sorted(results, key=lambda x: x["product_name"]):
-        if item["url"] in seen_urls:
-            continue
-        seen_urls.add(item["url"])
-        today_rows.append({
+    today_rows = [
+        {
             "date": today_str,
             "scraped_at": scraped_at_str,
             "sku_or_slug": item["sku_or_slug"],
             "product_name": item["product_name"],
             "price_vnd": item["price_vnd"],
             "url": item["url"],
-        })
+        }
+        for item in sorted(results, key=lambda x: x["product_name"])
+    ]
 
     all_rows = existing_rows + today_rows
     fieldnames = ["date", "scraped_at", "sku_or_slug", "product_name", "price_vnd", "url"]
