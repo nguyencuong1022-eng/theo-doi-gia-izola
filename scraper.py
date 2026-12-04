@@ -9,6 +9,25 @@ BASE_URL = "https://izola.vn"
 OUTPUT_FILE = "data/price_history_7d.csv"
 DAYS_TO_KEEP = 7
 
+# Toàn bộ các danh mục chính có đuôi .c của izola.vn
+MAIN_CATEGORIES = [
+    "https://izola.vn/tivi.c",
+    "https://izola.vn/tu-lanh.c",
+    "https://izola.vn/may-giat.c",
+    "https://izola.vn/may-lanh.c",
+    "https://izola.vn/may-say-quan-ao.c",
+    "https://izola.vn/tu-dong-tu-mat.c",
+    "https://izola.vn/may-loc-nuoc.c",
+    "https://izola.vn/may-nuoc-nong.c",
+    "https://izola.vn/gia-dung.c",
+    "https://izola.vn/noi-com-dien.c",
+    "https://izola.vn/noi-chien-khong-dau.c",
+    "https://izola.vn/bep-tu-bep-hong-ngoai.c",
+    "https://izola.vn/loa-am-thanh.c",
+    "https://izola.vn/quat-dieu-hoa.c",
+    "https://izola.vn/may-loc-khong-khi.c",
+]
+
 
 def get_vn_now():
     return datetime.now(timezone(timedelta(hours=7)))
@@ -34,7 +53,7 @@ def extract_products_from_dom(page):
             const href = a.href || '';
             if (!href.includes('izola.vn/')) continue;
             const path = new URL(href).pathname.replace(/^\\/|\\/$/g, '');
-            if (!path || path.includes('/')) continue;
+            if (!path || path.includes('/') || path.endsWith('.c')) continue;
             if (!path.includes('-') || !/\\d/.test(path)) continue;
 
             let cleanTitle = (a.getAttribute('title') || a.innerText || '').trim();
@@ -80,7 +99,7 @@ def extract_products_from_dom(page):
                 ln for ln in lines
                 if len(ln) >= 12
                 and not ln.isdigit()
-                and not re.search(r"(^\d[\d.,]*\s*[đ₫]?$|^-\d+%$|bán chạy|trả góp|tạm hết hàng|quà tặng|đã bán|suất|vừa mở bán|hoạt động siêu êm|màn hình hiển thị|dưới \d+m|từ \d+ đến|cửa ngang|cửa trên|có inverter|không inverter|truyền động)", ln, re.I)
+                and not re.search(r"(^\d[\d.,]*\s*[đ₫]?$|^-\d+%$|bán chạy|trả góp|tạm hết hàng|quà tặng|đã bán|suất|vừa mở bán|hoạt động siêu êm|màn hình hiển thị|dưới \d+m|từ \d+ đến|cửa ngang|cửa trên|có inverter|không inverter|truyền động|ngăn đá|side by side|multi door)", ln, re.I)
             ]
             title = candidates[0] if candidates else ""
 
@@ -118,44 +137,34 @@ def main():
             )
         )
         context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
-        # Chỉ chặn ảnh/video/font, KHÔNG chặn CSS (stylesheet)
         context.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
         page = context.new_page()
 
-        # 1. Mở trang chủ Izola và thu thập toàn bộ link danh mục thật trên trang
+        # 1. Mở trang chủ và tự động gom thêm mọi đường dẫn .c có trong nút "Danh mục"
         page.goto(BASE_URL, wait_until="domcontentloaded", timeout=15000)
-        page.wait_for_timeout(3000)
-        for _ in range(4):
-            page.mouse.wheel(0, 1800)
-            page.wait_for_timeout(700)
-
+        page.wait_for_timeout(2500)
         all_products.update(extract_products_from_dom(page))
-        print(f"Trang chủ: gom được {len(all_products)} sản phẩm")
 
-        cat_links = page.evaluate("""() => {
+        dom_c_links = page.evaluate("""() => {
             const set = new Set();
             for (const a of document.querySelectorAll('a[href]')) {
                 const href = a.href || '';
-                if (!href.includes('izola.vn/')) continue;
-                const p = new URL(href).pathname.replace(/^\\/|\\/$/g, '');
-                if (!p) continue;
-                if (/(tin-tuc|meo-vat|chinh-sach|lien-he|gioi-thieu|huong-dan|dang-nhap|gio-hang|khuyen-mai|tra-cuu)/.test(p)) continue;
-                // Lấy mọi đường dẫn nhóm hàng / thương hiệu / danh mục
-                if (p.includes('/') || !/-[A-Z0-9]{4,}$/.test(p)) {
+                if (href.includes('izola.vn/') && href.includes('.c')) {
                     set.add(href.split('?')[0].replace(/\\/$/, ''));
                 }
             }
             return Array.from(set);
         }""")
 
-        print(f"Tìm thấy {len(cat_links)} nhóm danh mục trên Izola. Bắt đầu quét tuần tự...")
+        all_cats = sorted(set(MAIN_CATEGORIES) | set(dom_c_links))
+        print(f"Tìm thấy {len(all_cats)} danh mục chính (.c) trên Izola. Bắt đầu quét...")
 
-        # 2. Quét từng danh mục + tự động bấm "Xem thêm" tối đa 15 lần để lấy trọn vẹn sản phẩm bên trong
-        for idx, cat_url in enumerate(cat_links, 1):
+        # 2. Quét từng danh mục .c và bấm nút "Xem thêm ... kết quả" cho đến khi bung hết toàn bộ sản phẩm
+        for idx, cat_url in enumerate(all_cats, 1):
             try:
                 page.goto(cat_url, wait_until="domcontentloaded", timeout=12000)
                 page.wait_for_timeout(1500)
-                for _ in range(15):
+                for _ in range(25):
                     btn = page.locator("button:has-text('Xem thêm'), a:has-text('Xem thêm')").first
                     if btn.count() > 0 and btn.is_visible():
                         btn.click()
@@ -163,11 +172,10 @@ def main():
                     else:
                         break
                 page.mouse.wheel(0, 2000)
-                page.wait_for_timeout(500)
+                page.wait_for_timeout(400)
                 found = extract_products_from_dom(page)
                 all_products.update(found)
-                if idx % 5 == 0 or idx == len(cat_links):
-                    print(f"[{idx}/{len(cat_links)}] Đã gom được {len(all_products)} sản phẩm...")
+                print(f"[{idx}/{len(all_cats)}] {cat_url} -> Tổng gom được {len(all_products)} sản phẩm")
             except Exception:
                 continue
 
